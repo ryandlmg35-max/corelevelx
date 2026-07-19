@@ -14,7 +14,6 @@ export type Product = {
   stock: string;
   variants?: Variant[];
   icon: "wallhack" | "web-radar" | "full-package" | "spoofer" | "custom-build";
-  image: string;
 };
 
 export const productImages: Record<Product["icon"], string> = {
