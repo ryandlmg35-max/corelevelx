@@ -87,7 +87,11 @@ function ProductPage() {
           <div className={`aspect-square rounded-2xl border border-border overflow-hidden relative bg-gradient-to-br ${gradientMap[product.icon]} flex items-center justify-center`}>
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,oklch(0.03_0.01_270)_100%)]" />
             <div className="absolute inset-0 bg-[linear-gradient(to_right,oklch(0.2_0.02_270/0.3)_1px,transparent_1px),linear-gradient(to_bottom,oklch(0.2_0.02_270/0.3)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
-            <Icon className="w-48 h-48 text-foreground/80 relative z-10" />
+            <img
+              src={productImages[product.icon]}
+              alt={product.name}
+              className="max-h-[85%] max-w-[85%] object-contain relative z-10 drop-shadow-[0_20px_50px_rgba(0,0,0,0.6)]"
+            />
             <Crosshair className="absolute top-4 right-4 w-5 h-5 text-primary/60" />
             <div className="absolute bottom-4 left-4 font-display text-xs tracking-widest text-foreground/60">
               CORELEVEL // {product.slug.toUpperCase()}
