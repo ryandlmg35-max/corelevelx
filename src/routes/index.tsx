@@ -1,25 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Search, Zap, ShieldCheck, Headphones, Package, Crosshair, Eye, Radar, Cpu, Wrench, ArrowRight } from "lucide-react";
+import { Search, Zap, ShieldCheck, Headphones, Package, Crosshair, ArrowRight } from "lucide-react";
+import { productImages } from "../lib/products";
 
 export const Route = createFileRoute("/")({
   component: Index,
 });
 
 type Product = {
-  slug: string;
+  slug: keyof typeof productImages;
   name: string;
   price: string;
   stock: string;
-  icon: React.ComponentType<{ className?: string }>;
   gradient: string;
 };
 
 const products: Product[] = [
-  { slug: "wallhack", name: "Wallhack", price: "$120.00 - $800.00", stock: "143 In Stock", icon: Eye, gradient: "from-violet-600/40 to-fuchsia-600/20" },
-  { slug: "web-radar", name: "Web Radar", price: "$160.00 - $1,100.00", stock: "110 In Stock", icon: Radar, gradient: "from-indigo-600/40 to-violet-600/20" },
-  { slug: "full-package", name: "Full Package", price: "$300.00 - $1,300.00", stock: "86 In Stock", icon: Package, gradient: "from-purple-600/40 to-indigo-600/20" },
-  { slug: "spoofer", name: "Spoofer", price: "$60.00", stock: "27 In Stock", icon: Cpu, gradient: "from-fuchsia-600/40 to-purple-600/20" },
-  { slug: "custom-build", name: "Custom Build", price: "$500.00", stock: "In Stock", icon: Wrench, gradient: "from-violet-500/40 to-indigo-500/20" },
+  { slug: "wallhack", name: "Wallhack", price: "$120.00 - $800.00", stock: "143 In Stock", gradient: "from-orange-600/30 to-zinc-900/40" },
+  { slug: "web-radar", name: "Web Radar", price: "$160.00 - $1,100.00", stock: "110 In Stock", gradient: "from-indigo-700/40 to-violet-900/30" },
+  { slug: "full-package", name: "Full Package", price: "$300.00 - $1,300.00", stock: "86 In Stock", gradient: "from-blue-600/30 to-zinc-900/40" },
+  { slug: "spoofer", name: "Spoofer", price: "$60.00", stock: "27 In Stock", gradient: "from-green-600/30 to-zinc-900/40" },
+  { slug: "custom-build", name: "Custom Build", price: "$500.00", stock: "In Stock", gradient: "from-violet-700/40 to-zinc-950/60" },
 ];
 
 const features = [
@@ -104,7 +104,6 @@ function Index() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {products.map((p) => {
-            const Icon = p.icon;
             return (
               <Link
                 key={p.slug}
@@ -112,9 +111,14 @@ function Index() {
                 params={{ slug: p.slug }}
                 className="group relative bg-card border border-border rounded-xl overflow-hidden hover:border-primary/60 transition-all hover:-translate-y-1 hover:shadow-[0_10px_40px_-10px_oklch(0.62_0.22_275/0.4)]"
               >
-                <div className={`aspect-[4/3] bg-gradient-to-br ${p.gradient} relative flex items-center justify-center`}>
+                <div className={`aspect-[4/3] bg-gradient-to-br ${p.gradient} relative flex items-center justify-center p-4`}>
                   <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,oklch(0.03_0.01_270)_100%)]" />
-                  <Icon className="w-20 h-20 text-foreground/80 relative z-10 group-hover:scale-110 transition-transform" />
+                  <img
+                    src={productImages[p.slug]}
+                    alt={p.name}
+                    className="max-h-full max-w-full object-contain relative z-10 drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)] group-hover:scale-105 transition-transform"
+                    loading="lazy"
+                  />
                   <Crosshair className="absolute top-3 right-3 w-4 h-4 text-primary/60" />
                 </div>
                 <div className="p-5">

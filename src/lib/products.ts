@@ -1,3 +1,9 @@
+import wallhackAsset from "../assets/wallhack.png.asset.json";
+import webRadarAsset from "../assets/web-radar.png.asset.json";
+import fullPackageAsset from "../assets/full-package.png.asset.json";
+import spooferAsset from "../assets/spoofer.png.asset.json";
+import customBuildAsset from "../assets/custom-build.png.asset.json";
+
 export type Variant = { name: string; stock: string; price: string };
 export type Product = {
   slug: string;
@@ -8,6 +14,14 @@ export type Product = {
   stock: string;
   variants?: Variant[];
   icon: "wallhack" | "web-radar" | "full-package" | "spoofer" | "custom-build";
+};
+
+export const productImages: Record<Product["icon"], string> = {
+  wallhack: wallhackAsset.url,
+  "web-radar": webRadarAsset.url,
+  "full-package": fullPackageAsset.url,
+  spoofer: spooferAsset.url,
+  "custom-build": customBuildAsset.url,
 };
 
 export const products: Product[] = [

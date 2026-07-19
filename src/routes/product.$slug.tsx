@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
-import { Eye, Radar, Package, Cpu, Wrench, Crosshair, Minus, Plus, ShoppingCart, Zap, ArrowLeft, Users } from "lucide-react";
-import { getProduct, type Product } from "../lib/products";
+import { Crosshair, Minus, Plus, ShoppingCart, Zap, ArrowLeft, Users } from "lucide-react";
+import { getProduct, productImages, type Product } from "../lib/products";
 
 export const Route = createFileRoute("/product/$slug")({
   loader: ({ params }) => {
@@ -32,25 +32,16 @@ export const Route = createFileRoute("/product/$slug")({
   ),
 });
 
-const iconMap = {
-  wallhack: Eye,
-  "web-radar": Radar,
-  "full-package": Package,
-  spoofer: Cpu,
-  "custom-build": Wrench,
-} as const;
-
 const gradientMap: Record<Product["icon"], string> = {
-  wallhack: "from-violet-600/40 to-fuchsia-600/20",
-  "web-radar": "from-indigo-600/40 to-violet-600/20",
-  "full-package": "from-purple-600/40 to-indigo-600/20",
-  spoofer: "from-fuchsia-600/40 to-purple-600/20",
-  "custom-build": "from-violet-500/40 to-indigo-500/20",
+  wallhack: "from-orange-600/30 to-zinc-900/40",
+  "web-radar": "from-indigo-700/40 to-violet-900/30",
+  "full-package": "from-blue-600/30 to-zinc-900/40",
+  spoofer: "from-green-600/30 to-zinc-900/40",
+  "custom-build": "from-violet-700/40 to-zinc-950/60",
 };
 
 function ProductPage() {
   const { product } = Route.useLoaderData() as { product: Product };
-  const Icon = iconMap[product.icon];
   const [variantIdx, setVariantIdx] = useState(0);
   const [qty, setQty] = useState(1);
 
@@ -96,7 +87,11 @@ function ProductPage() {
           <div className={`aspect-square rounded-2xl border border-border overflow-hidden relative bg-gradient-to-br ${gradientMap[product.icon]} flex items-center justify-center`}>
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,oklch(0.03_0.01_270)_100%)]" />
             <div className="absolute inset-0 bg-[linear-gradient(to_right,oklch(0.2_0.02_270/0.3)_1px,transparent_1px),linear-gradient(to_bottom,oklch(0.2_0.02_270/0.3)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
-            <Icon className="w-48 h-48 text-foreground/80 relative z-10" />
+            <img
+              src={productImages[product.icon]}
+              alt={product.name}
+              className="max-h-[85%] max-w-[85%] object-contain relative z-10 drop-shadow-[0_20px_50px_rgba(0,0,0,0.6)]"
+            />
             <Crosshair className="absolute top-4 right-4 w-5 h-5 text-primary/60" />
             <div className="absolute bottom-4 left-4 font-display text-xs tracking-widest text-foreground/60">
               CORELEVEL // {product.slug.toUpperCase()}
