@@ -49,7 +49,7 @@ const gradientMap: Record<Product["icon"], string> = {
 };
 
 function ProductPage() {
-  const { product } = Route.useLoaderData();
+  const { product } = Route.useLoaderData() as { product: Product };
   const Icon = iconMap[product.icon];
   const [variantIdx, setVariantIdx] = useState(0);
   const [qty, setQty] = useState(1);
