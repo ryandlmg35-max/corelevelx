@@ -32,25 +32,16 @@ export const Route = createFileRoute("/product/$slug")({
   ),
 });
 
-const iconMap = {
-  wallhack: Eye,
-  "web-radar": Radar,
-  "full-package": Package,
-  spoofer: Cpu,
-  "custom-build": Wrench,
-} as const;
-
 const gradientMap: Record<Product["icon"], string> = {
-  wallhack: "from-violet-600/40 to-fuchsia-600/20",
-  "web-radar": "from-indigo-600/40 to-violet-600/20",
-  "full-package": "from-purple-600/40 to-indigo-600/20",
-  spoofer: "from-fuchsia-600/40 to-purple-600/20",
-  "custom-build": "from-violet-500/40 to-indigo-500/20",
+  wallhack: "from-orange-600/30 to-zinc-900/40",
+  "web-radar": "from-indigo-700/40 to-violet-900/30",
+  "full-package": "from-blue-600/30 to-zinc-900/40",
+  spoofer: "from-green-600/30 to-zinc-900/40",
+  "custom-build": "from-violet-700/40 to-zinc-950/60",
 };
 
 function ProductPage() {
   const { product } = Route.useLoaderData() as { product: Product };
-  const Icon = iconMap[product.icon];
   const [variantIdx, setVariantIdx] = useState(0);
   const [qty, setQty] = useState(1);
 
