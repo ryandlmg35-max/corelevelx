@@ -104,7 +104,6 @@ function Index() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {products.map((p) => {
-            const Icon = p.icon;
             return (
               <Link
                 key={p.slug}
@@ -112,9 +111,14 @@ function Index() {
                 params={{ slug: p.slug }}
                 className="group relative bg-card border border-border rounded-xl overflow-hidden hover:border-primary/60 transition-all hover:-translate-y-1 hover:shadow-[0_10px_40px_-10px_oklch(0.62_0.22_275/0.4)]"
               >
-                <div className={`aspect-[4/3] bg-gradient-to-br ${p.gradient} relative flex items-center justify-center`}>
+                <div className={`aspect-[4/3] bg-gradient-to-br ${p.gradient} relative flex items-center justify-center p-4`}>
                   <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,oklch(0.03_0.01_270)_100%)]" />
-                  <Icon className="w-20 h-20 text-foreground/80 relative z-10 group-hover:scale-110 transition-transform" />
+                  <img
+                    src={productImages[p.slug]}
+                    alt={p.name}
+                    className="max-h-full max-w-full object-contain relative z-10 drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)] group-hover:scale-105 transition-transform"
+                    loading="lazy"
+                  />
                   <Crosshair className="absolute top-3 right-3 w-4 h-4 text-primary/60" />
                 </div>
                 <div className="p-5">
