@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
-import { Eye, Radar, Package, Cpu, Wrench, Crosshair, Minus, Plus, ShoppingCart, Zap, ArrowLeft, Users } from "lucide-react";
-import { getProduct, type Product } from "../lib/products";
+import { Crosshair, Minus, Plus, ShoppingCart, Zap, ArrowLeft, Users } from "lucide-react";
+import { getProduct, productImages, type Product } from "../lib/products";
 
 export const Route = createFileRoute("/product/$slug")({
   loader: ({ params }) => {
