@@ -1,25 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Search, Zap, ShieldCheck, Headphones, Package, Crosshair, Eye, Radar, Cpu, Wrench, ArrowRight } from "lucide-react";
+import { Search, Zap, ShieldCheck, Headphones, Package, Crosshair, ArrowRight } from "lucide-react";
+import { productImages } from "../lib/products";
 
 export const Route = createFileRoute("/")({
   component: Index,
 });
 
 type Product = {
-  slug: string;
+  slug: keyof typeof productImages;
   name: string;
   price: string;
   stock: string;
-  icon: React.ComponentType<{ className?: string }>;
   gradient: string;
 };
 
 const products: Product[] = [
-  { slug: "wallhack", name: "Wallhack", price: "$120.00 - $800.00", stock: "143 In Stock", icon: Eye, gradient: "from-violet-600/40 to-fuchsia-600/20" },
-  { slug: "web-radar", name: "Web Radar", price: "$160.00 - $1,100.00", stock: "110 In Stock", icon: Radar, gradient: "from-indigo-600/40 to-violet-600/20" },
-  { slug: "full-package", name: "Full Package", price: "$300.00 - $1,300.00", stock: "86 In Stock", icon: Package, gradient: "from-purple-600/40 to-indigo-600/20" },
-  { slug: "spoofer", name: "Spoofer", price: "$60.00", stock: "27 In Stock", icon: Cpu, gradient: "from-fuchsia-600/40 to-purple-600/20" },
-  { slug: "custom-build", name: "Custom Build", price: "$500.00", stock: "In Stock", icon: Wrench, gradient: "from-violet-500/40 to-indigo-500/20" },
+  { slug: "wallhack", name: "Wallhack", price: "$120.00 - $800.00", stock: "143 In Stock", gradient: "from-orange-600/30 to-zinc-900/40" },
+  { slug: "web-radar", name: "Web Radar", price: "$160.00 - $1,100.00", stock: "110 In Stock", gradient: "from-indigo-700/40 to-violet-900/30" },
+  { slug: "full-package", name: "Full Package", price: "$300.00 - $1,300.00", stock: "86 In Stock", gradient: "from-blue-600/30 to-zinc-900/40" },
+  { slug: "spoofer", name: "Spoofer", price: "$60.00", stock: "27 In Stock", gradient: "from-green-600/30 to-zinc-900/40" },
+  { slug: "custom-build", name: "Custom Build", price: "$500.00", stock: "In Stock", gradient: "from-violet-700/40 to-zinc-950/60" },
 ];
 
 const features = [
