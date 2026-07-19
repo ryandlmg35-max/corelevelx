@@ -108,7 +108,8 @@ function Index() {
             return (
               <Link
                 key={p.slug}
-                to="/"
+                to="/product/$slug"
+                params={{ slug: p.slug }}
                 className="group relative bg-card border border-border rounded-xl overflow-hidden hover:border-primary/60 transition-all hover:-translate-y-1 hover:shadow-[0_10px_40px_-10px_oklch(0.62_0.22_275/0.4)]"
               >
                 <div className={`aspect-[4/3] bg-gradient-to-br ${p.gradient} relative flex items-center justify-center`}>
