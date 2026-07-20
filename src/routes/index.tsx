@@ -15,11 +15,11 @@ type Product = {
 };
 
 const products: Product[] = [
-  { slug: "wallhack", name: "Wallhack", price: "$120.00 - $800.00", stock: "143 In Stock", gradient: "from-orange-600/30 to-zinc-900/40" },
-  { slug: "web-radar", name: "Web Radar", price: "$160.00 - $1,100.00", stock: "110 In Stock", gradient: "from-indigo-700/40 to-violet-900/30" },
-  { slug: "full-package", name: "Full Package", price: "$300.00 - $1,300.00", stock: "86 In Stock", gradient: "from-blue-600/30 to-zinc-900/40" },
-  { slug: "spoofer", name: "Spoofer", price: "$60.00", stock: "27 In Stock", gradient: "from-green-600/30 to-zinc-900/40" },
-  { slug: "custom-build", name: "Custom Build", price: "$500.00", stock: "In Stock", gradient: "from-violet-700/40 to-zinc-950/60" },
+  { slug: "wallhack", name: "Wallhack", price: "R$600,00 - R$4.000,00", stock: "143 In Stock", gradient: "from-orange-600/30 to-zinc-900/40" },
+  { slug: "web-radar", name: "Web Radar", price: "R$800,00 - R$5.500,00", stock: "110 In Stock", gradient: "from-indigo-700/40 to-violet-900/30" },
+  { slug: "full-package", name: "Full Package", price: "R$1.500,00 - R$6.500,00", stock: "86 In Stock", gradient: "from-blue-600/30 to-zinc-900/40" },
+  { slug: "spoofer", name: "Spoofer", price: "R$300,00", stock: "27 In Stock", gradient: "from-green-600/30 to-zinc-900/40" },
+  { slug: "custom-build", name: "Custom Build", price: "R$2.500,00", stock: "In Stock", gradient: "from-violet-700/40 to-zinc-950/60" },
 ];
 
 const features = [
