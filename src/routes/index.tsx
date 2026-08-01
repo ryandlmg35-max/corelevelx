@@ -2,10 +2,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Search, Zap, ShieldCheck, Headphones, Package, Crosshair, ArrowRight } from "lucide-react";
 import { productImages } from "../lib/products";
 import logoAsset from "../assets/corelevel-logo.webp.asset.json";
+import { AuthForm } from "@/components/AuthForm";
+import { useAuth } from "@/hooks/use-auth";
 
 export const Route = createFileRoute("/")({
   component: Index,
 });
+
 
 type Product = {
   slug: keyof typeof productImages;
