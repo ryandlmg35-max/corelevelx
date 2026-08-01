@@ -2,10 +2,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Search, Zap, ShieldCheck, Headphones, Package, Crosshair, ArrowRight } from "lucide-react";
 import { productImages } from "../lib/products";
 import logoAsset from "../assets/corelevel-logo.webp.asset.json";
+import { AuthForm } from "@/components/AuthForm";
+import { useAuth } from "@/hooks/use-auth";
 
 export const Route = createFileRoute("/")({
   component: Index,
 });
+
 
 type Product = {
   slug: keyof typeof productImages;
@@ -31,6 +34,8 @@ const features = [
 ];
 
 function Index() {
+  const { user } = useAuth();
+
   return (
     <div className="min-h-screen text-foreground">
       {/* Announcement bar */}
@@ -47,12 +52,23 @@ function Index() {
           <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
             <a href="#products" className="hover:text-foreground transition">Products</a>
             <a href="#features" className="hover:text-foreground transition">Features</a>
-            <a href="#login" className="hover:text-foreground transition">Login</a>
+            {user ? (
+              <Link to="/conta" className="hover:text-foreground transition">Minha conta</Link>
+            ) : (
+              <a href="#login" className="hover:text-foreground transition">Login</a>
+            )}
           </nav>
-          <a href="#login" className="text-sm px-4 py-2 rounded-md border border-primary/50 text-foreground hover:bg-primary/10 transition">
-            Sign In
-          </a>
+          {user ? (
+            <Link to="/conta" className="text-sm px-4 py-2 rounded-md border border-primary/50 text-foreground hover:bg-primary/10 transition">
+              Minha conta
+            </Link>
+          ) : (
+            <Link to="/auth" className="text-sm px-4 py-2 rounded-md border border-primary/50 text-foreground hover:bg-primary/10 transition">
+              Sign In
+            </Link>
+          )}
         </div>
+
       </header>
 
       {/* Hero */}
@@ -155,29 +171,22 @@ function Index() {
 
       {/* Login */}
       <section id="login" className="max-w-md mx-auto px-6 py-20">
-        <div className="bg-card border border-border rounded-xl p-8">
-          <h3 className="font-display text-2xl font-semibold text-center mb-2">Log in to Your Account</h3>
-          <p className="text-sm text-muted-foreground text-center mb-6">
-            We'll send you a one-time password to your email.
-          </p>
-          <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
-            <div>
-              <label className="text-xs uppercase tracking-wider text-muted-foreground">Email Address</label>
-              <input
-                type="email"
-                className="mt-1 w-full px-4 py-3 bg-background border border-border rounded-md focus:outline-none focus:border-primary/60 transition"
-                placeholder="you@example.com"
-              />
-            </div>
-            <button
-              type="submit"
-              className="w-full py-3 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition font-medium"
+        {user ? (
+          <div className="bg-card border border-border rounded-xl p-8 text-center">
+            <h3 className="font-display text-2xl font-semibold mb-2">Bem-vindo de volta</h3>
+            <p className="text-sm text-muted-foreground mb-6">{user.email}</p>
+            <Link
+              to="/conta"
+              className="inline-flex w-full items-center justify-center py-3 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition font-medium"
             >
-              Continue
-            </button>
-          </form>
-        </div>
+              Ir para minha conta
+            </Link>
+          </div>
+        ) : (
+          <AuthForm />
+        )}
       </section>
+
 
       {/* Footer */}
       <footer className="border-t border-border/60">
