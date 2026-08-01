@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { Crosshair, Minus, Plus, ShoppingCart, Zap, ArrowLeft, Users } from "lucide-react";
 import { getProduct, productImages, type Product } from "../lib/products";
+import logoAsset from "../assets/corelevel-logo.webp.asset.json";
 
 export const Route = createFileRoute("/product/$slug")({
   loader: ({ params }) => {
@@ -50,7 +51,7 @@ function ProductPage() {
   const stock = active?.stock ?? product.stock;
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen text-foreground">
       {/* Announcement */}
       <div className="bg-primary/90 text-primary-foreground text-center text-sm py-2 px-4 font-medium">
         💥 New Products Available Now! &nbsp;·&nbsp; 🔥 Limited Time Offers &nbsp;·&nbsp; ⌛ Purchase Now
@@ -60,10 +61,7 @@ function ProductPage() {
       <header className="border-b border-border/60 backdrop-blur-md bg-background/70 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
           <Link to="/" className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-md bg-gradient-to-br from-primary to-fuchsia-500 grid place-items-center font-display font-bold">
-              C
-            </div>
-            <span className="font-display text-xl tracking-wider">CORELEVEL</span>
+            <img src={logoAsset.url} alt="Corelevel Cheats" className="h-10 w-auto" />
           </Link>
           <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
             <Link to="/" className="hover:text-foreground transition">Home</Link>
