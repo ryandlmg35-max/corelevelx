@@ -155,29 +155,22 @@ function Index() {
 
       {/* Login */}
       <section id="login" className="max-w-md mx-auto px-6 py-20">
-        <div className="bg-card border border-border rounded-xl p-8">
-          <h3 className="font-display text-2xl font-semibold text-center mb-2">Log in to Your Account</h3>
-          <p className="text-sm text-muted-foreground text-center mb-6">
-            We'll send you a one-time password to your email.
-          </p>
-          <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
-            <div>
-              <label className="text-xs uppercase tracking-wider text-muted-foreground">Email Address</label>
-              <input
-                type="email"
-                className="mt-1 w-full px-4 py-3 bg-background border border-border rounded-md focus:outline-none focus:border-primary/60 transition"
-                placeholder="you@example.com"
-              />
-            </div>
-            <button
-              type="submit"
-              className="w-full py-3 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition font-medium"
+        {user ? (
+          <div className="bg-card border border-border rounded-xl p-8 text-center">
+            <h3 className="font-display text-2xl font-semibold mb-2">Bem-vindo de volta</h3>
+            <p className="text-sm text-muted-foreground mb-6">{user.email}</p>
+            <Link
+              to="/conta"
+              className="inline-flex w-full items-center justify-center py-3 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition font-medium"
             >
-              Continue
-            </button>
-          </form>
-        </div>
+              Ir para minha conta
+            </Link>
+          </div>
+        ) : (
+          <AuthForm />
+        )}
       </section>
+
 
       {/* Footer */}
       <footer className="border-t border-border/60">
