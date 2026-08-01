@@ -34,6 +34,8 @@ const features = [
 ];
 
 function Index() {
+  const { user } = useAuth();
+
   return (
     <div className="min-h-screen text-foreground">
       {/* Announcement bar */}
@@ -50,12 +52,23 @@ function Index() {
           <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
             <a href="#products" className="hover:text-foreground transition">Products</a>
             <a href="#features" className="hover:text-foreground transition">Features</a>
-            <a href="#login" className="hover:text-foreground transition">Login</a>
+            {user ? (
+              <Link to="/conta" className="hover:text-foreground transition">Minha conta</Link>
+            ) : (
+              <a href="#login" className="hover:text-foreground transition">Login</a>
+            )}
           </nav>
-          <a href="#login" className="text-sm px-4 py-2 rounded-md border border-primary/50 text-foreground hover:bg-primary/10 transition">
-            Sign In
-          </a>
+          {user ? (
+            <Link to="/conta" className="text-sm px-4 py-2 rounded-md border border-primary/50 text-foreground hover:bg-primary/10 transition">
+              Minha conta
+            </Link>
+          ) : (
+            <Link to="/auth" className="text-sm px-4 py-2 rounded-md border border-primary/50 text-foreground hover:bg-primary/10 transition">
+              Sign In
+            </Link>
+          )}
         </div>
+
       </header>
 
       {/* Hero */}
