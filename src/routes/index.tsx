@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Search, Zap, ShieldCheck, Headphones, Package, Crosshair, ArrowRight } from "lucide-react";
 import { productImages } from "../lib/products";
+import logoAsset from "../assets/corelevel-logo.webp.asset.json";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -31,7 +32,7 @@ const features = [
 
 function Index() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen text-foreground">
       {/* Announcement bar */}
       <div className="bg-primary/90 text-primary-foreground text-center text-sm py-2 px-4 font-medium">
         💥 New Products Available Now! &nbsp;·&nbsp; 🔥 Limited Time Offers &nbsp;·&nbsp; ⌛ Purchase Now
@@ -41,10 +42,7 @@ function Index() {
       <header className="border-b border-border/60 backdrop-blur-md bg-background/70 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
           <a href="/" className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-md bg-gradient-to-br from-primary to-fuchsia-500 grid place-items-center font-display font-bold">
-              C
-            </div>
-            <span className="font-display text-xl tracking-wider">CORELEVEL</span>
+            <img src={logoAsset.url} alt="Corelevel Cheats" className="h-10 w-auto" />
           </a>
           <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
             <a href="#products" className="hover:text-foreground transition">Products</a>
@@ -184,10 +182,8 @@ function Index() {
       {/* Footer */}
       <footer className="border-t border-border/60">
         <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded bg-gradient-to-br from-primary to-fuchsia-500 grid place-items-center text-xs font-display font-bold">
-              C
-            </div>
+          <div className="flex items-center gap-3">
+            <img src={logoAsset.url} alt="Corelevel Cheats" className="h-8 w-auto" loading="lazy" />
             <span>© {new Date().getFullYear()} Corelevel. All rights reserved.</span>
           </div>
           <div className="flex gap-6">
