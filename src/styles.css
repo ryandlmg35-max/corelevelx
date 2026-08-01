@@ -52,6 +52,20 @@
   }
 }
 
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  background-color: var(--background);
+  background-image:
+    linear-gradient(to bottom, oklch(0.03 0.01 270 / 0.82), oklch(0.03 0.01 270 / 0.94)),
+    url("/__l5e/assets-v1/0a894d7b-babe-40b8-95c6-555fab4a3125/site-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  pointer-events: none;
+}
+
 @utility text-gradient {
   background: linear-gradient(135deg, oklch(0.7 0.22 275), oklch(0.55 0.25 285));
   -webkit-background-clip: text;
