@@ -3,7 +3,9 @@ import { Search, Zap, ShieldCheck, Headphones, Package, Crosshair, ArrowRight } 
 import { productImages } from "../lib/products";
 import logoAsset from "../assets/corelevel-logo.webp.asset.json";
 import { AuthForm } from "@/components/AuthForm";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useAuth } from "@/hooks/use-auth";
+import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -27,20 +29,21 @@ const products: Product[] = [
 ];
 
 const features = [
-  { icon: Zap, title: "Instant Delivery", text: "All products are delivered instantly after payment for the best experience." },
-  { icon: ShieldCheck, title: "Secure Payments", text: "We use the latest technology to keep your payments secure and your data safe." },
-  { icon: Headphones, title: "24/7 Support", text: "Our support team is available around the clock to help with any issues." },
-  { icon: Package, title: "Huge Selection", text: "A wide selection of products so you can find exactly what you need." },
+  { icon: Zap, key: "delivery" },
+  { icon: ShieldCheck, key: "payments" },
+  { icon: Headphones, key: "support" },
+  { icon: Package, key: "selection" },
 ];
 
 function Index() {
   const { user } = useAuth();
+  const { t } = useI18n();
 
   return (
     <div className="min-h-screen text-foreground">
       {/* Announcement bar */}
       <div className="bg-primary/90 text-primary-foreground text-center text-sm py-2 px-4 font-medium">
-        💥 New Products Available Now! &nbsp;·&nbsp; 🔥 Limited Time Offers &nbsp;·&nbsp; ⌛ Purchase Now
+        {t("announce")}
       </div>
 
       {/* Nav */}
@@ -50,26 +53,30 @@ function Index() {
             <img src={logoAsset.url} alt="Corelevel Cheats" className="h-10 w-auto" />
           </a>
           <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
-            <a href="#products" className="hover:text-foreground transition">Products</a>
-            <a href="#features" className="hover:text-foreground transition">Features</a>
+            <a href="#products" className="hover:text-foreground transition">{t("nav.products")}</a>
+            <a href="#features" className="hover:text-foreground transition">{t("nav.features")}</a>
             {user ? (
-              <Link to="/conta" className="hover:text-foreground transition">Minha conta</Link>
+              <Link to="/conta" className="hover:text-foreground transition">{t("nav.account")}</Link>
             ) : (
-              <a href="#login" className="hover:text-foreground transition">Login</a>
+              <a href="#login" className="hover:text-foreground transition">{t("nav.login")}</a>
             )}
           </nav>
-          {user ? (
-            <Link to="/conta" className="text-sm px-4 py-2 rounded-md border border-primary/50 text-foreground hover:bg-primary/10 transition">
-              Minha conta
-            </Link>
-          ) : (
-            <Link to="/auth" className="text-sm px-4 py-2 rounded-md border border-primary/50 text-foreground hover:bg-primary/10 transition">
-              Sign In
-            </Link>
-          )}
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher />
+            {user ? (
+              <Link to="/conta" className="text-sm px-4 py-2 rounded-md border border-primary/50 text-foreground hover:bg-primary/10 transition">
+                {t("nav.account")}
+              </Link>
+            ) : (
+              <Link to="/auth" className="text-sm px-4 py-2 rounded-md border border-primary/50 text-foreground hover:bg-primary/10 transition">
+                {t("nav.signin")}
+              </Link>
+            )}
+          </div>
         </div>
 
       </header>
+
 
       {/* Hero */}
       <section className="relative overflow-hidden">
@@ -81,13 +88,13 @@ function Index() {
         <div className="max-w-4xl mx-auto text-center px-6 py-24 md:py-32">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-xs text-primary mb-6">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            Undetected since 2025
+            {t("hero.badge")}
           </div>
           <h1 className="font-display text-4xl md:text-6xl font-bold leading-tight mb-6">
-            Welcome to <span className="text-gradient">Corelevel</span> — Private cheat for FaceIT CS2 | Faceit Cheats
+            {t("hero.title.pre")} <span className="text-gradient">Corelevel</span> {t("hero.title.post")}
           </h1>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-10">
-            Private cheats for Counter-Strike 2 with full bypass of FaceIT Anti-cheat client, Gamersclub, ESEA, Perfect World and 5eplay. Aim, Wallhack, Skinchanger, Radar. Spoofer for bypassing hardware bans.
+            {t("hero.subtitle")}
           </p>
 
           {/* Search */}
@@ -95,7 +102,7 @@ function Index() {
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
             <input
               type="text"
-              placeholder="Search for products..."
+              placeholder={t("hero.search")}
               className="w-full pl-12 pr-4 py-4 bg-card border border-border rounded-lg focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 transition"
             />
           </div>
@@ -104,15 +111,16 @@ function Index() {
             href="#products"
             className="inline-flex items-center gap-2 px-8 py-3 rounded-lg border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition font-medium"
           >
-            View Products <ArrowRight className="w-4 h-4" />
+            {t("hero.cta")} <ArrowRight className="w-4 h-4" />
           </a>
+
         </div>
       </section>
 
       {/* Categories / Products */}
       <section id="products" className="max-w-7xl mx-auto px-6 py-20">
         <div className="text-center mb-14">
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-3">Browse Categories</h2>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-3">{t("products.title")}</h2>
           <div className="w-24 h-1 bg-primary mx-auto rounded-full" />
         </div>
 
@@ -141,7 +149,7 @@ function Index() {
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-muted-foreground">{p.stock}</span>
                     <span className="text-primary opacity-0 group-hover:opacity-100 transition inline-flex items-center gap-1">
-                      View Details <ArrowRight className="w-3 h-3" />
+                      {t("products.view")} <ArrowRight className="w-3 h-3" />
                     </span>
                   </div>
                 </div>
@@ -157,12 +165,12 @@ function Index() {
           {features.map((f) => {
             const Icon = f.icon;
             return (
-              <div key={f.title} className="text-center">
+              <div key={f.key} className="text-center">
                 <div className="w-14 h-14 mx-auto mb-4 rounded-lg bg-primary/10 border border-primary/30 grid place-items-center">
                   <Icon className="w-6 h-6 text-primary" />
                 </div>
-                <h3 className="font-display text-lg font-semibold mb-2">{f.title}</h3>
-                <p className="text-sm text-muted-foreground">{f.text}</p>
+                <h3 className="font-display text-lg font-semibold mb-2">{t(`feature.${f.key}.title`)}</h3>
+                <p className="text-sm text-muted-foreground">{t(`feature.${f.key}.text`)}</p>
               </div>
             );
           })}
@@ -173,14 +181,15 @@ function Index() {
       <section id="login" className="max-w-md mx-auto px-6 py-20">
         {user ? (
           <div className="bg-card border border-border rounded-xl p-8 text-center">
-            <h3 className="font-display text-2xl font-semibold mb-2">Bem-vindo de volta</h3>
+            <h3 className="font-display text-2xl font-semibold mb-2">{t("welcome.title")}</h3>
             <p className="text-sm text-muted-foreground mb-6">{user.email}</p>
             <Link
               to="/conta"
               className="inline-flex w-full items-center justify-center py-3 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition font-medium"
             >
-              Ir para minha conta
+              {t("welcome.cta")}
             </Link>
+
           </div>
         ) : (
           <AuthForm />
@@ -193,12 +202,12 @@ function Index() {
         <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
           <div className="flex items-center gap-3">
             <img src={logoAsset.url} alt="Corelevel Cheats" className="h-8 w-auto" loading="lazy" />
-            <span>© {new Date().getFullYear()} Corelevel. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} Corelevel. {t("footer.rights")}</span>
           </div>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-foreground transition">Terms</a>
-            <a href="#" className="hover:text-foreground transition">Privacy</a>
-            <a href="#" className="hover:text-foreground transition">Support</a>
+            <a href="#" className="hover:text-foreground transition">{t("footer.terms")}</a>
+            <a href="#" className="hover:text-foreground transition">{t("footer.privacy")}</a>
+            <a href="#" className="hover:text-foreground transition">{t("footer.support")}</a>
           </div>
         </div>
       </footer>

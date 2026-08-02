@@ -2,7 +2,10 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { Crosshair, Minus, Plus, ShoppingCart, Zap, ArrowLeft, Users } from "lucide-react";
 import { getProduct, productImages, type Product } from "../lib/products";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { useI18n } from "@/lib/i18n";
 import logoAsset from "../assets/corelevel-logo.webp.asset.json";
+
 
 export const Route = createFileRoute("/product/$slug")({
   loader: ({ params }) => {
@@ -43,6 +46,7 @@ const gradientMap: Record<Product["icon"], string> = {
 
 function ProductPage() {
   const { product } = Route.useLoaderData() as { product: Product };
+  const { t } = useI18n();
   const [variantIdx, setVariantIdx] = useState(0);
   const [qty, setQty] = useState(1);
 
@@ -54,7 +58,7 @@ function ProductPage() {
     <div className="min-h-screen text-foreground">
       {/* Announcement */}
       <div className="bg-primary/90 text-primary-foreground text-center text-sm py-2 px-4 font-medium">
-        💥 New Products Available Now! &nbsp;·&nbsp; 🔥 Limited Time Offers &nbsp;·&nbsp; ⌛ Purchase Now
+        {t("announce")}
       </div>
 
       {/* Nav */}
@@ -64,21 +68,24 @@ function ProductPage() {
             <img src={logoAsset.url} alt="Corelevel Cheats" className="h-10 w-auto" />
           </Link>
           <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
-            <Link to="/" className="hover:text-foreground transition">Home</Link>
-            <Link to="/" hash="products" className="hover:text-foreground transition">Products</Link>
-            <a href="#status" className="hover:text-foreground transition">Status</a>
-            <Link to="/" hash="login" className="hover:text-foreground transition">Login</Link>
+            <Link to="/" className="hover:text-foreground transition">{t("nav.home")}</Link>
+            <Link to="/" hash="products" className="hover:text-foreground transition">{t("nav.products")}</Link>
+            <Link to="/" hash="login" className="hover:text-foreground transition">{t("nav.login")}</Link>
           </nav>
-          <Link to="/" hash="login" className="text-sm px-4 py-2 rounded-md border border-primary/50 text-foreground hover:bg-primary/10 transition">
-            Sign In
-          </Link>
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher />
+            <Link to="/" hash="login" className="text-sm px-4 py-2 rounded-md border border-primary/50 text-foreground hover:bg-primary/10 transition">
+              {t("nav.signin")}
+            </Link>
+          </div>
         </div>
       </header>
 
       <div className="max-w-7xl mx-auto px-6 py-8">
         <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition mb-6">
-          <ArrowLeft className="w-4 h-4" /> Back to products
+          <ArrowLeft className="w-4 h-4" /> {t("product.back")}
         </Link>
+
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           {/* Image */}
@@ -119,12 +126,12 @@ function ProductPage() {
 
             <div className="flex items-baseline gap-3 mb-6">
               <span className="font-display text-4xl font-bold text-primary">{price}</span>
-              <span className="text-sm text-muted-foreground">{price} each</span>
+              <span className="text-sm text-muted-foreground">{price} {t("product.each")}</span>
             </div>
 
             {product.variants && (
               <div className="mb-6">
-                <label className="text-xs uppercase tracking-wider text-muted-foreground mb-3 block">Variant</label>
+                <label className="text-xs uppercase tracking-wider text-muted-foreground mb-3 block">{t("product.variant")}</label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {product.variants.map((v, i) => {
                     const activeSel = i === variantIdx;
@@ -149,7 +156,7 @@ function ProductPage() {
             )}
 
             <div className="mb-6">
-              <label className="text-xs uppercase tracking-wider text-muted-foreground mb-3 block">Quantity</label>
+              <label className="text-xs uppercase tracking-wider text-muted-foreground mb-3 block">{t("product.quantity")}</label>
               <div className="inline-flex items-center border border-border rounded-lg bg-card">
                 <button
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
@@ -171,16 +178,16 @@ function ProductPage() {
 
             <div className="flex flex-col sm:flex-row gap-3">
               <button className="flex-1 inline-flex items-center justify-center gap-2 py-3 rounded-lg border border-primary text-primary hover:bg-primary/10 transition font-medium">
-                <ShoppingCart className="w-4 h-4" /> Add to Cart
+                <ShoppingCart className="w-4 h-4" /> {t("product.cart")}
               </button>
               <button className="flex-1 inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition font-medium">
-                <Zap className="w-4 h-4" /> Buy Now
+                <Zap className="w-4 h-4" /> {t("product.buy")}
               </button>
             </div>
 
             <div className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
               <Users className="w-4 h-4 text-primary" />
-              <span>2 people are currently viewing this product.</span>
+              <span>{t("product.viewing")}</span>
             </div>
           </div>
         </div>

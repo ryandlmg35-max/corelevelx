@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, LogOut, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
+import { useI18n } from "@/lib/i18n";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import logoAsset from "../../assets/corelevel-logo.webp.asset.json";
 
 export const Route = createFileRoute("/_authenticated/conta")({
@@ -21,6 +23,7 @@ export const Route = createFileRoute("/_authenticated/conta")({
 
 function ContaPage() {
   const { user } = useAuth();
+  const { t } = useI18n();
   const navigate = useNavigate();
   const [displayName, setDisplayName] = useState("");
   const [saving, setSaving] = useState(false);
@@ -44,7 +47,7 @@ function ContaPage() {
     const { error } = await supabase
       .from("profiles")
       .upsert({ id: user.id, display_name: displayName.trim().slice(0, 60) });
-    setStatus(error ? "Não foi possível salvar" : "Perfil atualizado!");
+    setStatus(error ? t("account.saveError") : t("account.saved"));
     setSaving(false);
   }
 
@@ -60,24 +63,27 @@ function ContaPage() {
           <Link to="/" className="flex items-center gap-2">
             <img src={logoAsset.url} alt="Corelevel Cheats" className="h-10 w-auto" />
           </Link>
-          <Link to="/" className="text-sm text-muted-foreground hover:text-foreground inline-flex items-center gap-1">
-            <ArrowLeft className="w-4 h-4" /> Loja
-          </Link>
+          <div className="flex items-center gap-3">
+            <LanguageSwitcher />
+            <Link to="/" className="text-sm text-muted-foreground hover:text-foreground inline-flex items-center gap-1">
+              <ArrowLeft className="w-4 h-4" /> {t("account.store")}
+            </Link>
+          </div>
         </div>
       </header>
 
       <main className="max-w-lg mx-auto px-6 py-16">
-        <h1 className="font-display text-3xl font-bold mb-8">Minha conta</h1>
+        <h1 className="font-display text-3xl font-bold mb-8">{t("account.title")}</h1>
 
         <div className="bg-card border border-border rounded-xl p-8">
           <p className="text-sm text-muted-foreground mb-6">
-            Conectado como <span className="text-foreground">{user?.email}</span>
+            {t("account.loggedAs")} <span className="text-foreground">{user?.email}</span>
           </p>
 
           <form onSubmit={save} className="space-y-4">
             <div>
               <label htmlFor="name" className="text-xs uppercase tracking-wider text-muted-foreground">
-                Nome de exibição
+                {t("account.displayName")}
               </label>
               <input
                 id="name"
@@ -85,7 +91,7 @@ function ContaPage() {
                 onChange={(e) => setDisplayName(e.target.value)}
                 maxLength={60}
                 className="mt-1 w-full px-4 py-3 bg-background border border-border rounded-md focus:outline-none focus:border-primary/60 transition"
-                placeholder="Seu nick"
+                placeholder={t("account.namePlaceholder")}
               />
             </div>
             {status && <p className="text-sm text-primary">{status}</p>}
@@ -94,7 +100,7 @@ function ContaPage() {
               disabled={saving}
               className="w-full py-3 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition font-medium inline-flex items-center justify-center gap-2 disabled:opacity-60"
             >
-              {saving && <Loader2 className="w-4 h-4 animate-spin" />} Salvar
+              {saving && <Loader2 className="w-4 h-4 animate-spin" />} {t("account.save")}
             </button>
           </form>
 
@@ -102,7 +108,7 @@ function ContaPage() {
             onClick={signOut}
             className="mt-6 w-full py-3 rounded-md border border-border hover:bg-primary/10 transition font-medium inline-flex items-center justify-center gap-2"
           >
-            <LogOut className="w-4 h-4" /> Sair
+            <LogOut className="w-4 h-4" /> {t("account.signout")}
           </button>
         </div>
       </main>
