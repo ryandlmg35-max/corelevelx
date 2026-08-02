@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, LogOut, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
+import { useI18n } from "@/lib/i18n";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import logoAsset from "../../assets/corelevel-logo.webp.asset.json";
 
 export const Route = createFileRoute("/_authenticated/conta")({
