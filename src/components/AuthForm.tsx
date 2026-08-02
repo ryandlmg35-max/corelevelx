@@ -4,20 +4,22 @@ import { Loader2 } from "lucide-react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
-
-const schema = z.object({
-  email: z.string().trim().email({ message: "E-mail inválido" }).max(255),
-  password: z.string().min(6, { message: "A senha precisa ter ao menos 6 caracteres" }).max(72),
-});
+import { useI18n } from "@/lib/i18n";
 
 export function AuthForm({ redirectTo = "/conta" }: { redirectTo?: string }) {
   const navigate = useNavigate();
+  const { t } = useI18n();
+  const schema = z.object({
+    email: z.string().trim().email({ message: t("auth.invalidEmail") }).max(255),
+    password: z.string().min(6, { message: t("auth.shortPassword") }).max(72),
+  });
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
+
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
