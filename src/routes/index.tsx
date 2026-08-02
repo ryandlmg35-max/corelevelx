@@ -37,12 +37,13 @@ const features = [
 
 function Index() {
   const { user } = useAuth();
+  const { t } = useI18n();
 
   return (
     <div className="min-h-screen text-foreground">
       {/* Announcement bar */}
       <div className="bg-primary/90 text-primary-foreground text-center text-sm py-2 px-4 font-medium">
-        💥 New Products Available Now! &nbsp;·&nbsp; 🔥 Limited Time Offers &nbsp;·&nbsp; ⌛ Purchase Now
+        {t("announce")}
       </div>
 
       {/* Nav */}
@@ -52,26 +53,30 @@ function Index() {
             <img src={logoAsset.url} alt="Corelevel Cheats" className="h-10 w-auto" />
           </a>
           <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
-            <a href="#products" className="hover:text-foreground transition">Products</a>
-            <a href="#features" className="hover:text-foreground transition">Features</a>
+            <a href="#products" className="hover:text-foreground transition">{t("nav.products")}</a>
+            <a href="#features" className="hover:text-foreground transition">{t("nav.features")}</a>
             {user ? (
-              <Link to="/conta" className="hover:text-foreground transition">Minha conta</Link>
+              <Link to="/conta" className="hover:text-foreground transition">{t("nav.account")}</Link>
             ) : (
-              <a href="#login" className="hover:text-foreground transition">Login</a>
+              <a href="#login" className="hover:text-foreground transition">{t("nav.login")}</a>
             )}
           </nav>
-          {user ? (
-            <Link to="/conta" className="text-sm px-4 py-2 rounded-md border border-primary/50 text-foreground hover:bg-primary/10 transition">
-              Minha conta
-            </Link>
-          ) : (
-            <Link to="/auth" className="text-sm px-4 py-2 rounded-md border border-primary/50 text-foreground hover:bg-primary/10 transition">
-              Sign In
-            </Link>
-          )}
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher />
+            {user ? (
+              <Link to="/conta" className="text-sm px-4 py-2 rounded-md border border-primary/50 text-foreground hover:bg-primary/10 transition">
+                {t("nav.account")}
+              </Link>
+            ) : (
+              <Link to="/auth" className="text-sm px-4 py-2 rounded-md border border-primary/50 text-foreground hover:bg-primary/10 transition">
+                {t("nav.signin")}
+              </Link>
+            )}
+          </div>
         </div>
 
       </header>
+
 
       {/* Hero */}
       <section className="relative overflow-hidden">
