@@ -46,6 +46,7 @@ const gradientMap: Record<Product["icon"], string> = {
 
 function ProductPage() {
   const { product } = Route.useLoaderData() as { product: Product };
+  const { t } = useI18n();
   const [variantIdx, setVariantIdx] = useState(0);
   const [qty, setQty] = useState(1);
 
@@ -57,7 +58,7 @@ function ProductPage() {
     <div className="min-h-screen text-foreground">
       {/* Announcement */}
       <div className="bg-primary/90 text-primary-foreground text-center text-sm py-2 px-4 font-medium">
-        💥 New Products Available Now! &nbsp;·&nbsp; 🔥 Limited Time Offers &nbsp;·&nbsp; ⌛ Purchase Now
+        {t("announce")}
       </div>
 
       {/* Nav */}
@@ -67,21 +68,24 @@ function ProductPage() {
             <img src={logoAsset.url} alt="Corelevel Cheats" className="h-10 w-auto" />
           </Link>
           <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
-            <Link to="/" className="hover:text-foreground transition">Home</Link>
-            <Link to="/" hash="products" className="hover:text-foreground transition">Products</Link>
-            <a href="#status" className="hover:text-foreground transition">Status</a>
-            <Link to="/" hash="login" className="hover:text-foreground transition">Login</Link>
+            <Link to="/" className="hover:text-foreground transition">{t("nav.home")}</Link>
+            <Link to="/" hash="products" className="hover:text-foreground transition">{t("nav.products")}</Link>
+            <Link to="/" hash="login" className="hover:text-foreground transition">{t("nav.login")}</Link>
           </nav>
-          <Link to="/" hash="login" className="text-sm px-4 py-2 rounded-md border border-primary/50 text-foreground hover:bg-primary/10 transition">
-            Sign In
-          </Link>
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher />
+            <Link to="/" hash="login" className="text-sm px-4 py-2 rounded-md border border-primary/50 text-foreground hover:bg-primary/10 transition">
+              {t("nav.signin")}
+            </Link>
+          </div>
         </div>
       </header>
 
       <div className="max-w-7xl mx-auto px-6 py-8">
         <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition mb-6">
-          <ArrowLeft className="w-4 h-4" /> Back to products
+          <ArrowLeft className="w-4 h-4" /> {t("product.back")}
         </Link>
+
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           {/* Image */}
