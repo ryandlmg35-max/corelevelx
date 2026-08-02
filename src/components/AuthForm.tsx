@@ -86,16 +86,14 @@ export function AuthForm({ redirectTo = "/conta" }: { redirectTo?: string }) {
   return (
     <div className="bg-card border border-border rounded-xl p-8">
       <h3 className="font-display text-2xl font-semibold text-center mb-2">
-        {mode === "signin" ? "Entrar na sua conta" : "Criar sua conta"}
+        {mode === "signin" ? t("auth.signin.title") : t("auth.signup.title")}
       </h3>
-      <p className="text-sm text-muted-foreground text-center mb-6">
-        Use seu e-mail e senha para acessar a Corelevel.
-      </p>
+      <p className="text-sm text-muted-foreground text-center mb-6">{t("auth.subtitle")}</p>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label htmlFor="email" className="text-xs uppercase tracking-wider text-muted-foreground">
-            E-mail
+            {t("auth.email")}
           </label>
           <input
             id="email"
@@ -109,7 +107,7 @@ export function AuthForm({ redirectTo = "/conta" }: { redirectTo?: string }) {
         </div>
         <div>
           <label htmlFor="password" className="text-xs uppercase tracking-wider text-muted-foreground">
-            Senha
+            {t("auth.password")}
           </label>
           <input
             id="password"
@@ -131,13 +129,13 @@ export function AuthForm({ redirectTo = "/conta" }: { redirectTo?: string }) {
           className="w-full py-3 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition font-medium inline-flex items-center justify-center gap-2 disabled:opacity-60"
         >
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}
-          {mode === "signin" ? "Entrar" : "Criar conta"}
+          {mode === "signin" ? t("auth.signin") : t("auth.signup")}
         </button>
       </form>
 
       <div className="flex items-center gap-3 my-5">
         <div className="h-px flex-1 bg-border" />
-        <span className="text-xs text-muted-foreground uppercase">ou</span>
+        <span className="text-xs text-muted-foreground uppercase">{t("auth.or")}</span>
         <div className="h-px flex-1 bg-border" />
       </div>
 
@@ -147,11 +145,11 @@ export function AuthForm({ redirectTo = "/conta" }: { redirectTo?: string }) {
         disabled={loading}
         className="w-full py-3 rounded-md border border-border hover:bg-primary/10 transition font-medium disabled:opacity-60"
       >
-        Continuar com Google
+        {t("auth.google")}
       </button>
 
       <p className="text-sm text-muted-foreground text-center mt-6">
-        {mode === "signin" ? "Ainda não tem conta?" : "Já tem conta?"}{" "}
+        {mode === "signin" ? t("auth.noaccount") : t("auth.hasaccount")}{" "}
         <button
           type="button"
           className="text-primary hover:underline"
@@ -161,7 +159,7 @@ export function AuthForm({ redirectTo = "/conta" }: { redirectTo?: string }) {
             setInfo(null);
           }}
         >
-          {mode === "signin" ? "Criar conta" : "Entrar"}
+          {mode === "signin" ? t("auth.signup") : t("auth.signin")}
         </button>
       </p>
     </div>
