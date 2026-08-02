@@ -28,7 +28,7 @@ export function AuthForm({ redirectTo = "/conta" }: { redirectTo?: string }) {
 
     const parsed = schema.safeParse({ email, password });
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Dados inválidos");
+      setError(parsed.error.issues[0]?.message ?? t("auth.genericError"));
       return;
     }
 
@@ -42,7 +42,7 @@ export function AuthForm({ redirectTo = "/conta" }: { redirectTo?: string }) {
         });
         if (error) throw error;
         if (!data.session) {
-          setInfo("Conta criada! Confirme seu e-mail para entrar.");
+          setInfo(t("auth.confirmEmail"));
           return;
         }
         navigate({ to: redirectTo });
@@ -55,12 +55,12 @@ export function AuthForm({ redirectTo = "/conta" }: { redirectTo?: string }) {
         navigate({ to: redirectTo });
       }
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "Algo deu errado";
+      const msg = err instanceof Error ? err.message : t("auth.genericError");
       setError(
         msg.includes("Invalid login credentials")
-          ? "E-mail ou senha incorretos"
+          ? t("auth.badCredentials")
           : msg.includes("already registered")
-            ? "Este e-mail já está cadastrado"
+            ? t("auth.alreadyRegistered")
             : msg,
       );
     } finally {
@@ -75,7 +75,7 @@ export function AuthForm({ redirectTo = "/conta" }: { redirectTo?: string }) {
       redirect_uri: window.location.origin,
     });
     if (result.error) {
-      setError("Não foi possível entrar com o Google");
+      setError(t("auth.googleError"));
       setLoading(false);
       return;
     }
