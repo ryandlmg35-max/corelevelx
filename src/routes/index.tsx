@@ -202,12 +202,12 @@ function Index() {
         <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
           <div className="flex items-center gap-3">
             <img src={logoAsset.url} alt="Corelevel Cheats" className="h-8 w-auto" loading="lazy" />
-            <span>© {new Date().getFullYear()} Corelevel. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} Corelevel. {t("footer.rights")}</span>
           </div>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-foreground transition">Terms</a>
-            <a href="#" className="hover:text-foreground transition">Privacy</a>
-            <a href="#" className="hover:text-foreground transition">Support</a>
+            <a href="#" className="hover:text-foreground transition">{t("footer.terms")}</a>
+            <a href="#" className="hover:text-foreground transition">{t("footer.privacy")}</a>
+            <a href="#" className="hover:text-foreground transition">{t("footer.support")}</a>
           </div>
         </div>
       </footer>
