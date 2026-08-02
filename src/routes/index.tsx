@@ -3,7 +3,9 @@ import { Search, Zap, ShieldCheck, Headphones, Package, Crosshair, ArrowRight } 
 import { productImages } from "../lib/products";
 import logoAsset from "../assets/corelevel-logo.webp.asset.json";
 import { AuthForm } from "@/components/AuthForm";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useAuth } from "@/hooks/use-auth";
+import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -27,10 +29,10 @@ const products: Product[] = [
 ];
 
 const features = [
-  { icon: Zap, title: "Instant Delivery", text: "All products are delivered instantly after payment for the best experience." },
-  { icon: ShieldCheck, title: "Secure Payments", text: "We use the latest technology to keep your payments secure and your data safe." },
-  { icon: Headphones, title: "24/7 Support", text: "Our support team is available around the clock to help with any issues." },
-  { icon: Package, title: "Huge Selection", text: "A wide selection of products so you can find exactly what you need." },
+  { icon: Zap, key: "delivery" },
+  { icon: ShieldCheck, key: "payments" },
+  { icon: Headphones, key: "support" },
+  { icon: Package, key: "selection" },
 ];
 
 function Index() {
