@@ -23,6 +23,7 @@ export const Route = createFileRoute("/_authenticated/conta")({
 
 function ContaPage() {
   const { user } = useAuth();
+  const { t } = useI18n();
   const navigate = useNavigate();
   const [displayName, setDisplayName] = useState("");
   const [saving, setSaving] = useState(false);
@@ -46,7 +47,7 @@ function ContaPage() {
     const { error } = await supabase
       .from("profiles")
       .upsert({ id: user.id, display_name: displayName.trim().slice(0, 60) });
-    setStatus(error ? "Não foi possível salvar" : "Perfil atualizado!");
+    setStatus(error ? t("account.saveError") : t("account.saved"));
     setSaving(false);
   }
 
