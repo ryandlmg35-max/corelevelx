@@ -51,6 +51,8 @@ function ContaPage() {
   const [displayName, setDisplayName] = useState("");
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
+  const [orders, setOrders] = useState<Order[] | null>(null);
+  const fetchOrders = useServerFn(listMyOrders);
 
   useEffect(() => {
     if (!user) return;
@@ -61,6 +63,14 @@ function ContaPage() {
       .maybeSingle()
       .then(({ data }) => setDisplayName(data?.display_name ?? ""));
   }, [user]);
+
+  useEffect(() => {
+    if (!user) return;
+    fetchOrders()
+      .then((rows) => setOrders(rows as unknown as Order[]))
+      .catch(() => setOrders([]));
+  }, [user, fetchOrders]);
+
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
