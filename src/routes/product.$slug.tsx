@@ -50,12 +50,37 @@ const gradientMap: Record<Product["icon"], string> = {
 function ProductPage() {
   const { product } = Route.useLoaderData() as { product: Product };
   const { t } = useI18n();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const checkout = useServerFn(createCheckout);
   const [variantIdx, setVariantIdx] = useState(0);
   const [qty, setQty] = useState(1);
+  const [buying, setBuying] = useState(false);
+  const [payError, setPayError] = useState<string | null>(null);
 
   const active = product.variants?.[variantIdx];
   const price = active?.price ?? product.basePrice;
   const stock = active?.stock ?? product.stock;
+
+  async function handleBuy() {
+    setPayError(null);
+    if (!user) {
+      navigate({ to: "/auth" });
+      return;
+    }
+    setBuying(true);
+    try {
+      const res = await checkout({
+        data: { slug: product.slug, variantName: active?.name ?? null, quantity: qty },
+      });
+      window.location.href = res.checkoutUrl;
+    } catch (err) {
+      setPayError(err instanceof Error ? err.message : "Erro ao iniciar o pagamento.");
+      setBuying(false);
+    }
+  }
+
+
 
   return (
     <div className="min-h-screen text-foreground">
