@@ -1,9 +1,12 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { Crosshair, Minus, Plus, ShoppingCart, Zap, ArrowLeft, Users } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { Crosshair, Minus, Plus, ShoppingCart, Zap, ArrowLeft, Users, Loader2 } from "lucide-react";
 import { getProduct, productImages, type Product } from "../lib/products";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useI18n } from "@/lib/i18n";
+import { useAuth } from "@/hooks/use-auth";
+import { createCheckout } from "@/lib/checkout.functions";
 import logoAsset from "../assets/corelevel-logo.webp.asset.json";
 
 
