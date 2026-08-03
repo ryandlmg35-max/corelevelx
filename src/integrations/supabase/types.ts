@@ -14,6 +14,60 @@ export type Database = {
   }
   public: {
     Tables: {
+      orders: {
+        Row: {
+          buyer_email: string | null
+          created_at: string
+          currency: string
+          id: string
+          mp_payment_id: string | null
+          mp_preference_id: string | null
+          product_name: string
+          product_slug: string
+          quantity: number
+          status: Database["public"]["Enums"]["order_status"]
+          total_amount: number
+          unit_amount: number
+          updated_at: string
+          user_id: string
+          variant_name: string | null
+        }
+        Insert: {
+          buyer_email?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          mp_payment_id?: string | null
+          mp_preference_id?: string | null
+          product_name: string
+          product_slug: string
+          quantity?: number
+          status?: Database["public"]["Enums"]["order_status"]
+          total_amount: number
+          unit_amount: number
+          updated_at?: string
+          user_id: string
+          variant_name?: string | null
+        }
+        Update: {
+          buyer_email?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          mp_payment_id?: string | null
+          mp_preference_id?: string | null
+          product_name?: string
+          product_slug?: string
+          quantity?: number
+          status?: Database["public"]["Enums"]["order_status"]
+          total_amount?: number
+          unit_amount?: number
+          updated_at?: string
+          user_id?: string
+          variant_name?: string | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -74,6 +128,13 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
+      order_status:
+        | "pending"
+        | "approved"
+        | "rejected"
+        | "cancelled"
+        | "refunded"
+        | "in_process"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -202,6 +263,14 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "moderator", "user"],
+      order_status: [
+        "pending",
+        "approved",
+        "rejected",
+        "cancelled",
+        "refunded",
+        "in_process",
+      ],
     },
   },
 } as const
