@@ -1,11 +1,34 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowLeft, LogOut, Loader2 } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { ArrowLeft, LogOut, Loader2, Package } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { useI18n } from "@/lib/i18n";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { listMyOrders } from "@/lib/checkout.functions";
+import { formatBRL } from "@/lib/price";
 import logoAsset from "../../assets/corelevel-logo.webp.asset.json";
+
+type Order = {
+  id: string;
+  product_name: string;
+  variant_name: string | null;
+  quantity: number;
+  total_amount: number;
+  status: string;
+  created_at: string;
+};
+
+const STATUS_LABEL: Record<string, { label: string; className: string }> = {
+  approved: { label: "Aprovado", className: "text-green-400 border-green-400/40" },
+  pending: { label: "Pendente", className: "text-yellow-400 border-yellow-400/40" },
+  in_process: { label: "Em análise", className: "text-yellow-400 border-yellow-400/40" },
+  rejected: { label: "Recusado", className: "text-red-400 border-red-400/40" },
+  cancelled: { label: "Cancelado", className: "text-red-400 border-red-400/40" },
+  refunded: { label: "Reembolsado", className: "text-muted-foreground border-border" },
+};
+
 
 export const Route = createFileRoute("/_authenticated/conta")({
   head: () => ({
@@ -28,6 +51,8 @@ function ContaPage() {
   const [displayName, setDisplayName] = useState("");
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
+  const [orders, setOrders] = useState<Order[] | null>(null);
+  const fetchOrders = useServerFn(listMyOrders);
 
   useEffect(() => {
     if (!user) return;
@@ -38,6 +63,14 @@ function ContaPage() {
       .maybeSingle()
       .then(({ data }) => setDisplayName(data?.display_name ?? ""));
   }, [user]);
+
+  useEffect(() => {
+    if (!user) return;
+    fetchOrders()
+      .then((rows) => setOrders(rows as unknown as Order[]))
+      .catch(() => setOrders([]));
+  }, [user, fetchOrders]);
+
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -111,7 +144,52 @@ function ContaPage() {
             <LogOut className="w-4 h-4" /> {t("account.signout")}
           </button>
         </div>
+
+        <section className="mt-10">
+          <h2 className="font-display text-xl font-bold mb-4 flex items-center gap-2">
+            <Package className="w-5 h-5 text-primary" /> Meus pedidos
+          </h2>
+          {orders === null ? (
+            <p className="text-sm text-muted-foreground">Carregando…</p>
+          ) : orders.length === 0 ? (
+            <p className="text-sm text-muted-foreground">Você ainda não fez nenhum pedido.</p>
+          ) : (
+            <ul className="space-y-3">
+              {orders.map((o) => {
+                const s = STATUS_LABEL[o.status] ?? {
+                  label: o.status,
+                  className: "text-muted-foreground border-border",
+                };
+                return (
+                  <li
+                    key={o.id}
+                    className="bg-card border border-border rounded-xl p-4 flex items-center justify-between gap-4"
+                  >
+                    <div>
+                      <p className="font-medium">
+                        {o.product_name}
+                        {o.variant_name ? ` — ${o.variant_name}` : ""}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-0.5">
+                        {new Date(o.created_at).toLocaleDateString("pt-BR")} · {o.quantity}x
+                      </p>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <p className="font-display font-semibold text-primary">
+                        {formatBRL(Number(o.total_amount))}
+                      </p>
+                      <span className={`text-xs px-2 py-0.5 rounded-full border ${s.className}`}>
+                        {s.label}
+                      </span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
       </main>
+
     </div>
   );
 }

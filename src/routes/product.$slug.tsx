@@ -1,9 +1,12 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { Crosshair, Minus, Plus, ShoppingCart, Zap, ArrowLeft, Users } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { Crosshair, Minus, Plus, ShoppingCart, Zap, ArrowLeft, Users, Loader2 } from "lucide-react";
 import { getProduct, productImages, type Product } from "../lib/products";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useI18n } from "@/lib/i18n";
+import { useAuth } from "@/hooks/use-auth";
+import { createCheckout } from "@/lib/checkout.functions";
 import logoAsset from "../assets/corelevel-logo.webp.asset.json";
 
 
@@ -47,12 +50,37 @@ const gradientMap: Record<Product["icon"], string> = {
 function ProductPage() {
   const { product } = Route.useLoaderData() as { product: Product };
   const { t } = useI18n();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const checkout = useServerFn(createCheckout);
   const [variantIdx, setVariantIdx] = useState(0);
   const [qty, setQty] = useState(1);
+  const [buying, setBuying] = useState(false);
+  const [payError, setPayError] = useState<string | null>(null);
 
   const active = product.variants?.[variantIdx];
   const price = active?.price ?? product.basePrice;
   const stock = active?.stock ?? product.stock;
+
+  async function handleBuy() {
+    setPayError(null);
+    if (!user) {
+      navigate({ to: "/auth" });
+      return;
+    }
+    setBuying(true);
+    try {
+      const res = await checkout({
+        data: { slug: product.slug, variantName: active?.name ?? null, quantity: qty },
+      });
+      window.location.href = res.checkoutUrl;
+    } catch (err) {
+      setPayError(err instanceof Error ? err.message : "Erro ao iniciar o pagamento.");
+      setBuying(false);
+    }
+  }
+
+
 
   return (
     <div className="min-h-screen text-foreground">
@@ -176,14 +204,25 @@ function ProductPage() {
               </div>
             </div>
 
+            {payError && <p className="text-sm text-red-400 mb-3">{payError}</p>}
+
             <div className="flex flex-col sm:flex-row gap-3">
-              <button className="flex-1 inline-flex items-center justify-center gap-2 py-3 rounded-lg border border-primary text-primary hover:bg-primary/10 transition font-medium">
+              <button
+                onClick={handleBuy}
+                className="flex-1 inline-flex items-center justify-center gap-2 py-3 rounded-lg border border-primary text-primary hover:bg-primary/10 transition font-medium"
+              >
                 <ShoppingCart className="w-4 h-4" /> {t("product.cart")}
               </button>
-              <button className="flex-1 inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition font-medium">
-                <Zap className="w-4 h-4" /> {t("product.buy")}
+              <button
+                onClick={handleBuy}
+                disabled={buying}
+                className="flex-1 inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition font-medium disabled:opacity-60"
+              >
+                {buying ? <Loader2 className="w-4 h-4 animate-spin" /> : <Zap className="w-4 h-4" />}{" "}
+                {t("product.buy")}
               </button>
             </div>
+
 
             <div className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
               <Users className="w-4 h-4 text-primary" />
