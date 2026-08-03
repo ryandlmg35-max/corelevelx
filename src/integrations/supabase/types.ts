@@ -16,7 +16,9 @@ export type Database = {
     Tables: {
       orders: {
         Row: {
+          buyer_discord: string | null
           buyer_email: string | null
+          buyer_phone: string | null
           created_at: string
           currency: string
           id: string
@@ -33,7 +35,9 @@ export type Database = {
           variant_name: string | null
         }
         Insert: {
+          buyer_discord?: string | null
           buyer_email?: string | null
+          buyer_phone?: string | null
           created_at?: string
           currency?: string
           id?: string
@@ -50,7 +54,9 @@ export type Database = {
           variant_name?: string | null
         }
         Update: {
+          buyer_discord?: string | null
           buyer_email?: string | null
+          buyer_phone?: string | null
           created_at?: string
           currency?: string
           id?: string

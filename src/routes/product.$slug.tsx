@@ -7,6 +7,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useI18n } from "@/lib/i18n";
 import { useAuth } from "@/hooks/use-auth";
 import { createCheckout } from "@/lib/checkout.functions";
+import { CheckoutDialog, type BuyerDetails } from "@/components/CheckoutDialog";
 import logoAsset from "../assets/corelevel-logo.webp.asset.json";
 
 
@@ -57,21 +58,32 @@ function ProductPage() {
   const [qty, setQty] = useState(1);
   const [buying, setBuying] = useState(false);
   const [payError, setPayError] = useState<string | null>(null);
+  const [formOpen, setFormOpen] = useState(false);
 
   const active = product.variants?.[variantIdx];
   const price = active?.price ?? product.basePrice;
   const stock = active?.stock ?? product.stock;
 
-  async function handleBuy() {
+  function handleBuy() {
     setPayError(null);
     if (!user) {
       navigate({ to: "/auth" });
       return;
     }
+    setFormOpen(true);
+  }
+
+  async function handleConfirm(details: BuyerDetails) {
+    setPayError(null);
     setBuying(true);
     try {
       const res = await checkout({
-        data: { slug: product.slug, variantName: active?.name ?? null, quantity: qty },
+        data: {
+          slug: product.slug,
+          variantName: active?.name ?? null,
+          quantity: qty,
+          ...details,
+        },
       });
       window.location.href = res.checkoutUrl;
     } catch (err) {
@@ -79,8 +91,6 @@ function ProductPage() {
       setBuying(false);
     }
   }
-
-
 
   return (
     <div className="min-h-screen text-foreground">
@@ -231,6 +241,15 @@ function ProductPage() {
           </div>
         </div>
       </div>
+
+      <CheckoutDialog
+        open={formOpen}
+        defaultEmail={user?.email ?? ""}
+        loading={buying}
+        error={payError}
+        onClose={() => !buying && setFormOpen(false)}
+        onSubmit={handleConfirm}
+      />
 
       <footer className="border-t border-border/60 mt-20">
         <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">

@@ -9,6 +9,9 @@ const checkoutSchema = z.object({
   slug: z.string().min(1).max(60),
   variantName: z.string().max(60).nullable().optional(),
   quantity: z.number().int().min(1).max(20),
+  buyerEmail: z.string().trim().email().max(255),
+  buyerPhone: z.string().trim().min(8).max(30),
+  buyerDiscord: z.string().trim().min(2).max(60),
 });
 
 export const createCheckout = createServerFn({ method: "POST" })
@@ -48,7 +51,9 @@ export const createCheckout = createServerFn({ method: "POST" })
         quantity: data.quantity,
         unit_amount: unitAmount,
         total_amount: total,
-        buyer_email: (context.claims as { email?: string } | null)?.email ?? null,
+        buyer_email: data.buyerEmail,
+        buyer_phone: data.buyerPhone,
+        buyer_discord: data.buyerDiscord,
       })
       .select("id")
       .single();
@@ -71,6 +76,7 @@ export const createCheckout = createServerFn({ method: "POST" })
             currency_id: "BRL",
           },
         ],
+        payer: { email: data.buyerEmail },
         external_reference: order.id,
         back_urls: {
           success: `${origin}/pagamento?status=success&order=${order.id}`,
