@@ -144,7 +144,52 @@ function ContaPage() {
             <LogOut className="w-4 h-4" /> {t("account.signout")}
           </button>
         </div>
+
+        <section className="mt-10">
+          <h2 className="font-display text-xl font-bold mb-4 flex items-center gap-2">
+            <Package className="w-5 h-5 text-primary" /> Meus pedidos
+          </h2>
+          {orders === null ? (
+            <p className="text-sm text-muted-foreground">Carregando…</p>
+          ) : orders.length === 0 ? (
+            <p className="text-sm text-muted-foreground">Você ainda não fez nenhum pedido.</p>
+          ) : (
+            <ul className="space-y-3">
+              {orders.map((o) => {
+                const s = STATUS_LABEL[o.status] ?? {
+                  label: o.status,
+                  className: "text-muted-foreground border-border",
+                };
+                return (
+                  <li
+                    key={o.id}
+                    className="bg-card border border-border rounded-xl p-4 flex items-center justify-between gap-4"
+                  >
+                    <div>
+                      <p className="font-medium">
+                        {o.product_name}
+                        {o.variant_name ? ` — ${o.variant_name}` : ""}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-0.5">
+                        {new Date(o.created_at).toLocaleDateString("pt-BR")} · {o.quantity}x
+                      </p>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <p className="font-display font-semibold text-primary">
+                        {formatBRL(Number(o.total_amount))}
+                      </p>
+                      <span className={`text-xs px-2 py-0.5 rounded-full border ${s.className}`}>
+                        {s.label}
+                      </span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
       </main>
+
     </div>
   );
 }
