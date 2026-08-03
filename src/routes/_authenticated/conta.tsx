@@ -1,11 +1,34 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowLeft, LogOut, Loader2 } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { ArrowLeft, LogOut, Loader2, Package } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { useI18n } from "@/lib/i18n";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { listMyOrders } from "@/lib/checkout.functions";
+import { formatBRL } from "@/lib/price";
 import logoAsset from "../../assets/corelevel-logo.webp.asset.json";
+
+type Order = {
+  id: string;
+  product_name: string;
+  variant_name: string | null;
+  quantity: number;
+  total_amount: number;
+  status: string;
+  created_at: string;
+};
+
+const STATUS_LABEL: Record<string, { label: string; className: string }> = {
+  approved: { label: "Aprovado", className: "text-green-400 border-green-400/40" },
+  pending: { label: "Pendente", className: "text-yellow-400 border-yellow-400/40" },
+  in_process: { label: "Em análise", className: "text-yellow-400 border-yellow-400/40" },
+  rejected: { label: "Recusado", className: "text-red-400 border-red-400/40" },
+  cancelled: { label: "Cancelado", className: "text-red-400 border-red-400/40" },
+  refunded: { label: "Reembolsado", className: "text-muted-foreground border-border" },
+};
+
 
 export const Route = createFileRoute("/_authenticated/conta")({
   head: () => ({
