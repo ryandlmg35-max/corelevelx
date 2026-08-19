@@ -76,3 +76,7 @@
 @utility glow-border {
   box-shadow: 0 0 0 1px oklch(0.62 0.22 275 / 0.4), 0 0 40px -10px oklch(0.62 0.22 275 / 0.5);
 }
+
+#lovable-badge {
+  display: none !important;
+}
