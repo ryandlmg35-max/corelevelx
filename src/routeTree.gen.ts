@@ -9,136 +9,69 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as PagamentoRouteImport } from './routes/pagamento'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ProductSlugRouteImport } from './routes/product.$slug'
-import { Route as AuthenticatedContaRouteImport } from './routes/_authenticated/conta'
-import { Route as ApiPublicMercadopagoWebhookRouteImport } from './routes/api/public/mercadopago/webhook'
+import { Route as IntegracaoRouteImport } from './routes/integracao'
+import { Route as ApiConfigRouteImport } from './routes/api/config'
+import { Route as ApiCandidatesTokenRouteImport } from './routes/api/candidates/$token'
 
-const PagamentoRoute = PagamentoRouteImport.update({
-  id: '/pagamento',
-  path: '/pagamento',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProductSlugRoute = ProductSlugRouteImport.update({
-  id: '/product/$slug',
-  path: '/product/$slug',
+const IntegracaoRoute = IntegracaoRouteImport.update({
+  id: '/integracao',
+  path: '/integracao',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedContaRoute = AuthenticatedContaRouteImport.update({
-  id: '/conta',
-  path: '/conta',
-  getParentRoute: () => AuthenticatedRouteRoute,
+const ApiConfigRoute = ApiConfigRouteImport.update({
+  id: '/api/config',
+  path: '/api/config',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicMercadopagoWebhookRoute =
-  ApiPublicMercadopagoWebhookRouteImport.update({
-    id: '/api/public/mercadopago/webhook',
-    path: '/api/public/mercadopago/webhook',
-    getParentRoute: () => rootRouteImport,
-  } as any)
+const ApiCandidatesTokenRoute = ApiCandidatesTokenRouteImport.update({
+  id: '/api/candidates/$token',
+  path: '/api/candidates/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
-  '/pagamento': typeof PagamentoRoute
-  '/conta': typeof AuthenticatedContaRoute
-  '/product/$slug': typeof ProductSlugRoute
-  '/api/public/mercadopago/webhook': typeof ApiPublicMercadopagoWebhookRoute
+  '/integracao': typeof IntegracaoRoute
+  '/api/config': typeof ApiConfigRoute
+  '/api/candidates/$token': typeof ApiCandidatesTokenRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
-  '/pagamento': typeof PagamentoRoute
-  '/conta': typeof AuthenticatedContaRoute
-  '/product/$slug': typeof ProductSlugRoute
-  '/api/public/mercadopago/webhook': typeof ApiPublicMercadopagoWebhookRoute
+  '/integracao': typeof IntegracaoRoute
+  '/api/config': typeof ApiConfigRoute
+  '/api/candidates/$token': typeof ApiCandidatesTokenRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
-  '/auth': typeof AuthRoute
-  '/pagamento': typeof PagamentoRoute
-  '/_authenticated/conta': typeof AuthenticatedContaRoute
-  '/product/$slug': typeof ProductSlugRoute
-  '/api/public/mercadopago/webhook': typeof ApiPublicMercadopagoWebhookRoute
+  '/integracao': typeof IntegracaoRoute
+  '/api/config': typeof ApiConfigRoute
+  '/api/candidates/$token': typeof ApiCandidatesTokenRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/auth'
-    | '/pagamento'
-    | '/conta'
-    | '/product/$slug'
-    | '/api/public/mercadopago/webhook'
+  fullPaths: '/' | '/integracao' | '/api/config' | '/api/candidates/$token'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/auth'
-    | '/pagamento'
-    | '/conta'
-    | '/product/$slug'
-    | '/api/public/mercadopago/webhook'
+  to: '/' | '/integracao' | '/api/config' | '/api/candidates/$token'
   id:
-    | '__root__'
-    | '/'
-    | '/_authenticated'
-    | '/auth'
-    | '/pagamento'
-    | '/_authenticated/conta'
-    | '/product/$slug'
-    | '/api/public/mercadopago/webhook'
+    '__root__' | '/' | '/integracao' | '/api/config' | '/api/candidates/$token'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
-  AuthRoute: typeof AuthRoute
-  PagamentoRoute: typeof PagamentoRoute
-  ProductSlugRoute: typeof ProductSlugRoute
-  ApiPublicMercadopagoWebhookRoute: typeof ApiPublicMercadopagoWebhookRoute
+  IntegracaoRoute: typeof IntegracaoRoute
+  ApiConfigRoute: typeof ApiConfigRoute
+  ApiCandidatesTokenRoute: typeof ApiCandidatesTokenRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/pagamento': {
-      id: '/pagamento'
-      path: '/pagamento'
-      fullPath: '/pagamento'
-      preLoaderRoute: typeof PagamentoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated': {
-      id: '/_authenticated'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -146,59 +79,45 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/product/$slug': {
-      id: '/product/$slug'
-      path: '/product/$slug'
-      fullPath: '/product/$slug'
-      preLoaderRoute: typeof ProductSlugRouteImport
+    '/integracao': {
+      id: '/integracao'
+      path: '/integracao'
+      fullPath: '/integracao'
+      preLoaderRoute: typeof IntegracaoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/conta': {
-      id: '/_authenticated/conta'
-      path: '/conta'
-      fullPath: '/conta'
-      preLoaderRoute: typeof AuthenticatedContaRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/api/config': {
+      id: '/api/config'
+      path: '/api/config'
+      fullPath: '/api/config'
+      preLoaderRoute: typeof ApiConfigRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/api/public/mercadopago/webhook': {
-      id: '/api/public/mercadopago/webhook'
-      path: '/api/public/mercadopago/webhook'
-      fullPath: '/api/public/mercadopago/webhook'
-      preLoaderRoute: typeof ApiPublicMercadopagoWebhookRouteImport
+    '/api/candidates/$token': {
+      id: '/api/candidates/$token'
+      path: '/api/candidates/$token'
+      fullPath: '/api/candidates/$token'
+      preLoaderRoute: typeof ApiCandidatesTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
-interface AuthenticatedRouteRouteChildren {
-  AuthenticatedContaRoute: typeof AuthenticatedContaRoute
-}
-
-const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedContaRoute: AuthenticatedContaRoute,
-}
-
-const AuthenticatedRouteRouteWithChildren =
-  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
-  AuthRoute: AuthRoute,
-  PagamentoRoute: PagamentoRoute,
-  ProductSlugRoute: ProductSlugRoute,
-  ApiPublicMercadopagoWebhookRoute: ApiPublicMercadopagoWebhookRoute,
+  IntegracaoRoute: IntegracaoRoute,
+  ApiConfigRoute: ApiConfigRoute,
+  ApiCandidatesTokenRoute: ApiCandidatesTokenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
 
 import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
+import type { createStart } from '@tanstack/react-start'
 declare module '@tanstack/react-start' {
   interface Register {
     ssr: true
     router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
   }
 }

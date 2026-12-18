@@ -1,26 +1,29 @@
-# CoreLevel Reimagined
+# Portal RH
 
-https://corelevel-cheats.mysellauth.com/      clone esse site
+Clone do portal de acompanhamento de candidaturas de [rhservicos.org](https://rhservicos.org), construído com React, TanStack Start, TanStack Router e Lovable.
 
-This project was built with [Lovable](https://lovable.dev).
+## Páginas
 
-**Live app**: https://corelevelx.lovable.app
+- `/` — área do candidato (aprovação e acompanhamento)
+- `/integracao` — integração admissional, documentos, endereço e orientações
 
-## Build with Lovable
+O parâmetro `?c=<token>` é preservado entre as páginas e consulta a candidatura pelos endpoints internos `/api/config` e `/api/candidates/:token`, que encaminham a consulta à API original. Se a API original estiver indisponível, a configuração padrão do portal é usada.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/776670af-8549-4546-b81d-211fdf48ece8).
+## Desenvolvimento
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requer Node.js e npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+Build de produção:
+
+```sh
+npm run build
+```
+
+## Lovable
+
+Este projeto está conectado ao Lovable pelo repositório GitHub. Commits enviados para a branch `main` são sincronizados com o editor.

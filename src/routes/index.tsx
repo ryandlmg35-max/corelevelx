@@ -1,216 +1,121 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Search, Zap, ShieldCheck, Headphones, Package, Crosshair, ArrowRight } from "lucide-react";
-import { productImages } from "../lib/products";
-import logoAsset from "../assets/corelevel-logo.webp.asset.json";
-import { AuthForm } from "@/components/AuthForm";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { useAuth } from "@/hooks/use-auth";
-import { useI18n } from "@/lib/i18n";
+import { Link, createFileRoute } from "@tanstack/react-router";
+import { ApprovalDialog } from "@/components/ApprovalDialog";
+import { ApprovalHero, type ApprovalCopy } from "@/components/ApprovalHero";
+import { BenefitsSection } from "@/components/BenefitsSection";
+import { OpportunitySummary } from "@/components/OpportunitySummary";
+import { ProcessSteps } from "@/components/ProcessSteps";
+import { STATUS_LABELS } from "@/lib/format";
+import {
+  useCandidate,
+  useCandidateToken,
+  useDocumentTitle,
+  usePortal,
+} from "@/lib/portal";
 
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [{ title: "Área do candidato | Portal RH" }],
+  }),
+  component: ApprovalPage,
 });
 
-
-type Product = {
-  slug: keyof typeof productImages;
-  name: string;
-  price: string;
-  stock: string;
-  gradient: string;
+const CONFIRMED_COPY: ApprovalCopy = {
+  eyebrow: "Processo seletivo concluído",
+  title: "Aprovação confirmada.",
+  lead: "Sua participação foi avaliada e você foi selecionado(a) para seguir para a etapa admissional. Estamos felizes em receber você em nosso time.",
+  statusTitle: "Candidatura aprovada",
+  statusText:
+    "Você está na etapa final. Revise as informações abaixo e prossiga para o preenchimento dos dados de integração.",
+  progress: "Acompanhe as etapas concluídas e o próximo passo da sua admissão.",
+  summaryStatus: "Aprovado(a) — etapa admissional",
+  ctaTitle: "Tudo pronto para a etapa admissional",
 };
 
-const products: Product[] = [
-  { slug: "wallhack", name: "Wallhack", price: "R$480,00 - R$3.200,00", stock: "143 In Stock", gradient: "from-orange-600/30 to-zinc-900/40" },
-  { slug: "web-radar", name: "Web Radar", price: "R$640,00 - R$4.400,00", stock: "110 In Stock", gradient: "from-indigo-700/40 to-violet-900/30" },
-  { slug: "full-package", name: "Full Package", price: "R$1.200,00 - R$5.200,00", stock: "86 In Stock", gradient: "from-blue-600/30 to-zinc-900/40" },
-  { slug: "spoofer", name: "Spoofer", price: "R$240,00", stock: "27 In Stock", gradient: "from-green-600/30 to-zinc-900/40" },
-  { slug: "custom-build", name: "Custom Build", price: "R$2.000,00", stock: "In Stock", gradient: "from-violet-700/40 to-zinc-950/60" },
-];
+const PENDING_LEAD: Record<string, string> = {
+  pending:
+    "Sua candidatura está em análise. Acompanhe as informações e aguarde o contato do RH sobre as próximas etapas.",
+  closed: "Consulte o RH para informações sobre o encerramento do seu processo.",
+};
 
-const features = [
-  { icon: Zap, key: "delivery" },
-  { icon: ShieldCheck, key: "payments" },
-  { icon: Headphones, key: "support" },
-  { icon: Package, key: "selection" },
-];
+function ApprovalPage() {
+  useDocumentTitle("Área do candidato");
+  const { config } = usePortal();
+  const token = useCandidateToken();
+  const { candidate, loading, error, preview } = useCandidate(token);
+  const confirmed = preview || candidate?.status === "approved";
+  const search = token ? { c: token } : {};
 
-function Index() {
-  const { user } = useAuth();
-  const { t } = useI18n();
+  const status = candidate?.status ?? "";
+  const statusLabel = status ? STATUS_LABELS[status] : undefined;
+  const copy: ApprovalCopy = confirmed
+    ? CONFIRMED_COPY
+    : {
+        eyebrow: "Área de acompanhamento",
+        title: status === "closed" ? "Processo encerrado." : "Acompanhe sua candidatura.",
+        lead:
+          PENDING_LEAD[status] ??
+          "Utilize o link individual enviado pelo RH para consultar seu status. As informações gerais da oportunidade estão abaixo.",
+        statusTitle: statusLabel ?? "Consulte seu link individual",
+        statusText: "O status é informado pelo RH e pode ser acompanhado nesta página.",
+        progress: "Acompanhe as etapas e as orientações do RH.",
+        summaryStatus: statusLabel ?? "Consulte o RH",
+        ctaTitle: "Orientações de integração",
+      };
+
+  const jobTitle = candidate?.job_title || config?.jobTitle || "";
 
   return (
-    <div className="min-h-screen text-foreground">
-      {/* Announcement bar */}
-      <div className="bg-primary/90 text-primary-foreground text-center text-sm py-2 px-4 font-medium">
-        {t("announce")}
-      </div>
+    <>
+      {loading ? (
+        <p className="portal-feedback" role="status">
+          Consultando candidatura…
+        </p>
+      ) : null}
+      {error ? (
+        <p className="portal-feedback error" role="alert">
+          {error}
+        </p>
+      ) : null}
 
-      {/* Nav */}
-      <header className="border-b border-border/60 backdrop-blur-md bg-background/70 sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
-          <a href="/" className="flex items-center gap-2">
-            <img src={logoAsset.url} alt="Corelevel Cheats" className="h-10 w-auto" />
-          </a>
-          <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
-            <a href="#products" className="hover:text-foreground transition">{t("nav.products")}</a>
-            <a href="#features" className="hover:text-foreground transition">{t("nav.features")}</a>
-            {user ? (
-              <Link to="/conta" className="hover:text-foreground transition">{t("nav.account")}</Link>
-            ) : (
-              <a href="#login" className="hover:text-foreground transition">{t("nav.login")}</a>
-            )}
-          </nav>
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher />
-            {user ? (
-              <Link to="/conta" className="text-sm px-4 py-2 rounded-md border border-primary/50 text-foreground hover:bg-primary/10 transition">
-                {t("nav.account")}
-              </Link>
-            ) : (
-              <Link to="/auth" className="text-sm px-4 py-2 rounded-md border border-primary/50 text-foreground hover:bg-primary/10 transition">
-                {t("nav.signin")}
-              </Link>
-            )}
+      <ApprovalHero copy={copy} candidate={candidate} confirmed={confirmed} />
+
+      <section className="section progress-card" aria-labelledby="andamento-title">
+        <div className="progress-header">
+          <div>
+            <h2 id="andamento-title">Andamento do processo</h2>
+            <p>{copy.progress}</p>
           </div>
         </div>
+        <ProcessSteps status={candidate?.status ?? null} preview={preview} />
+      </section>
 
-      </header>
+      <OpportunitySummary jobTitle={jobTitle} status={copy.summaryStatus} />
 
+      <BenefitsSection />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[800px] rounded-full bg-primary/20 blur-[160px]" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,oklch(0.2_0.02_270/0.4)_1px,transparent_1px),linear-gradient(to_bottom,oklch(0.2_0.02_270/0.4)_1px,transparent_1px)] bg-[size:60px_60px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
-        </div>
-
-        <div className="max-w-4xl mx-auto text-center px-6 py-24 md:py-32">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-xs text-primary mb-6">
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            {t("hero.badge")}
-          </div>
-          <h1 className="font-display text-4xl md:text-6xl font-bold leading-tight mb-6">
-            {t("hero.title.pre")} <span className="text-gradient">Corelevel</span> {t("hero.title.post")}
-          </h1>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-10">
-            {t("hero.subtitle")}
+      <section className="cta-card" aria-labelledby="cta-title">
+        <div>
+          <h2 id="cta-title">{copy.ctaTitle}</h2>
+          <p>
+            Na próxima página você poderá conferir os documentos necessários e a reunião prevista
+            para a integração.
           </p>
-
-          {/* Search */}
-          <div className="max-w-xl mx-auto relative mb-8">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-            <input
-              type="text"
-              placeholder={t("hero.search")}
-              className="w-full pl-12 pr-4 py-4 bg-card border border-border rounded-lg focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 transition"
-            />
-          </div>
-
-          <a
-            href="#products"
-            className="inline-flex items-center gap-2 px-8 py-3 rounded-lg border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition font-medium"
+        </div>
+        <Link id="continueButton" className="primary-button" to="/integracao" search={search}>
+          Prosseguir para integração
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
           >
-            {t("hero.cta")} <ArrowRight className="w-4 h-4" />
-          </a>
-
-        </div>
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </Link>
       </section>
 
-      {/* Categories / Products */}
-      <section id="products" className="max-w-7xl mx-auto px-6 py-20">
-        <div className="text-center mb-14">
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-3">{t("products.title")}</h2>
-          <div className="w-24 h-1 bg-primary mx-auto rounded-full" />
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {products.map((p) => {
-            return (
-              <Link
-                key={p.slug}
-                to="/product/$slug"
-                params={{ slug: p.slug }}
-                className="group relative bg-card border border-border rounded-xl overflow-hidden hover:border-primary/60 transition-all hover:-translate-y-1 hover:shadow-[0_10px_40px_-10px_oklch(0.62_0.22_275/0.4)]"
-              >
-                <div className={`aspect-[4/3] bg-gradient-to-br ${p.gradient} relative flex items-center justify-center p-4`}>
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,oklch(0.03_0.01_270)_100%)]" />
-                  <img
-                    src={productImages[p.slug]}
-                    alt={p.name}
-                    className="max-h-full max-w-full object-contain relative z-10 drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)] group-hover:scale-105 transition-transform"
-                    loading="lazy"
-                  />
-                  <Crosshair className="absolute top-3 right-3 w-4 h-4 text-primary/60" />
-                </div>
-                <div className="p-5">
-                  <h3 className="font-display text-lg font-semibold mb-1">{p.name}</h3>
-                  <p className="text-primary font-medium mb-3">{p.price}</p>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-muted-foreground">{p.stock}</span>
-                    <span className="text-primary opacity-0 group-hover:opacity-100 transition inline-flex items-center gap-1">
-                      {t("products.view")} <ArrowRight className="w-3 h-3" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Features */}
-      <section id="features" className="border-t border-border/60 bg-card/30">
-        <div className="max-w-7xl mx-auto px-6 py-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {features.map((f) => {
-            const Icon = f.icon;
-            return (
-              <div key={f.key} className="text-center">
-                <div className="w-14 h-14 mx-auto mb-4 rounded-lg bg-primary/10 border border-primary/30 grid place-items-center">
-                  <Icon className="w-6 h-6 text-primary" />
-                </div>
-                <h3 className="font-display text-lg font-semibold mb-2">{t(`feature.${f.key}.title`)}</h3>
-                <p className="text-sm text-muted-foreground">{t(`feature.${f.key}.text`)}</p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Login */}
-      <section id="login" className="max-w-md mx-auto px-6 py-20">
-        {user ? (
-          <div className="bg-card border border-border rounded-xl p-8 text-center">
-            <h3 className="font-display text-2xl font-semibold mb-2">{t("welcome.title")}</h3>
-            <p className="text-sm text-muted-foreground mb-6">{user.email}</p>
-            <Link
-              to="/conta"
-              className="inline-flex w-full items-center justify-center py-3 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition font-medium"
-            >
-              {t("welcome.cta")}
-            </Link>
-
-          </div>
-        ) : (
-          <AuthForm />
-        )}
-      </section>
-
-
-      {/* Footer */}
-      <footer className="border-t border-border/60">
-        <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-          <div className="flex items-center gap-3">
-            <img src={logoAsset.url} alt="Corelevel Cheats" className="h-8 w-auto" loading="lazy" />
-            <span>© {new Date().getFullYear()} Corelevel. {t("footer.rights")}</span>
-          </div>
-          <div className="flex gap-6">
-            <a href="#" className="hover:text-foreground transition">{t("footer.terms")}</a>
-            <a href="#" className="hover:text-foreground transition">{t("footer.privacy")}</a>
-            <a href="#" className="hover:text-foreground transition">{t("footer.support")}</a>
-          </div>
-        </div>
-      </footer>
-    </div>
+      <ApprovalDialog />
+    </>
   );
 }
