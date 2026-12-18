@@ -120,20 +120,39 @@ export function SiteHeader({ page }: { page: ShellPage }) {
               </>
             )
           ) : (
-            <span className="header-secure">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                aria-hidden="true"
+            <>
+              <Link
+                to="/inscricao"
+                className="header-link"
+                aria-label="Ir para a página de inscrição"
               >
-                <path d="M7 10V7a5 5 0 0 1 10 0v3" />
-                <rect x="4" y="10" width="16" height="11" rx="2" />
-                <path d="M12 14v3" />
-              </svg>
-              <span>Área do candidato</span>
-            </span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                <span className="header-link-long">Página de inscrição</span>
+                <span className="header-link-short">Inscrição</span>
+              </Link>
+              <span className="header-secure">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  aria-hidden="true"
+                >
+                  <path d="M7 10V7a5 5 0 0 1 10 0v3" />
+                  <rect x="4" y="10" width="16" height="11" rx="2" />
+                  <path d="M12 14v3" />
+                </svg>
+                <span>Área do candidato</span>
+              </span>
+            </>
           )}
         </div>
       </div>

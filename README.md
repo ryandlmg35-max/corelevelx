@@ -9,7 +9,7 @@ O fluxo completo é: **Inscrição → Avaliação → Aprovação → Admissão
 - `/inscricao` — formulário de inscrição com dados pessoais, currículo, área, vaga, cidade de atuação e disponibilidade de horário. Ao enviar, exibe o protocolo e o link individual de acompanhamento.
 - `/candidatura?c=<token>` — acompanhamento da candidatura: etapas, status, histórico, documentos enviados, links para avaliação/admissão e orientações.
 - `/avaliacao?c=<token>` — questionário de avaliação com perguntas dinâmicas (trajetória, empregos anteriores, objetivos, motivação, perguntas da área e da vaga) e envio dos documentos exigidos conforme a vaga.
-- `/` — área de admissão do candidato aprovado (aprovação, etapas e resumo da oportunidade).
+- `/` — área de admissão do candidato aprovado. Acesso somente pelo link individual (`/?c=<token>`); sem token, o portal redireciona para `/inscricao`, a página principal.
 - `/integracao` — integração admissional, documentos, endereço e orientações; o botão **Pagar taxa via Pix** abre o pagamento via Pix com QR Code e código copia e cola.
 - `/admin` — painel administrativo protegido por senha: login, métricas, filtros por status, busca, tabela de candidaturas, detalhes (currículo, respostas, documentos, histórico), ações de **liberar avaliação / aprovar / reprovar / reabrir**, download de arquivos e links/mensagem prontos para enviar ao candidato.
 

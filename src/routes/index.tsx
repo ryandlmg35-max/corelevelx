@@ -1,4 +1,4 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute, redirect } from "@tanstack/react-router";
 import { ApprovalHero, type ApprovalCopy } from "@/components/ApprovalHero";
 import { BenefitsSection } from "@/components/BenefitsSection";
 import { OpportunitySummary } from "@/components/OpportunitySummary";
@@ -12,6 +12,15 @@ import {
 } from "@/lib/portal";
 
 export const Route = createFileRoute("/")({
+  beforeLoad: ({ location }) => {
+    const search = (location.search ?? {}) as Record<string, unknown>;
+    const token = typeof search.c === "string" ? search.c.trim() : "";
+    // A página inicial do portal é a inscrição. A área de admissão só é aberta
+    // quando o candidato chega pelo link individual com o token (?c=...).
+    if (!token) {
+      throw redirect({ to: "/inscricao" });
+    }
+  },
   head: () => ({
     meta: [{ title: "Área do candidato | Portal RH" }],
   }),
