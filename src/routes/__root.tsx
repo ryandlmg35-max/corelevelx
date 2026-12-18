@@ -4,6 +4,7 @@ import {
   Outlet,
   Scripts,
   createRootRoute,
+  useRouterState,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import appCss from "../styles.css?url";
@@ -68,6 +69,12 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    return <Outlet />;
+  }
+
   return (
     <PortalProvider>
       <PortalShell>

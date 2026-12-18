@@ -19,6 +19,12 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# Ambiente e dados locais (nunca versionar segredos nem currículos)
+.env
+.env.*
+!.env.example
+.data/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

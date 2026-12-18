@@ -10,13 +10,46 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AvaliacaoRouteImport } from './routes/avaliacao'
+import { Route as CandidaturaRouteImport } from './routes/candidatura'
+import { Route as InscricaoRouteImport } from './routes/inscricao'
 import { Route as IntegracaoRouteImport } from './routes/integracao'
 import { Route as ApiConfigRouteImport } from './routes/api/config'
+import { Route as ApiAdminFilesRouteImport } from './routes/api/admin/files'
+import { Route as ApiAdminLoginRouteImport } from './routes/api/admin/login'
+import { Route as ApiAdminLogoutRouteImport } from './routes/api/admin/logout'
+import { Route as ApiAdminSessionRouteImport } from './routes/api/admin/session'
+import { Route as ApiApplicationsIndexRouteImport } from './routes/api/applications/index'
 import { Route as ApiCandidatesTokenRouteImport } from './routes/api/candidates/$token'
+import { Route as ApiAdminApplicationsIndexRouteImport } from './routes/api/admin/applications/index'
+import { Route as ApiAdminApplicationsTokenRouteImport } from './routes/api/admin/applications/$token'
+import { Route as ApiApplicationsTokenIndexRouteImport } from './routes/api/applications/$token/index'
+import { Route as ApiApplicationsTokenAssessmentRouteImport } from './routes/api/applications/$token/assessment'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AvaliacaoRoute = AvaliacaoRouteImport.update({
+  id: '/avaliacao',
+  path: '/avaliacao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CandidaturaRoute = CandidaturaRouteImport.update({
+  id: '/candidatura',
+  path: '/candidatura',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InscricaoRoute = InscricaoRouteImport.update({
+  id: '/inscricao',
+  path: '/inscricao',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IntegracaoRoute = IntegracaoRouteImport.update({
@@ -29,45 +62,197 @@ const ApiConfigRoute = ApiConfigRouteImport.update({
   path: '/api/config',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminFilesRoute = ApiAdminFilesRouteImport.update({
+  id: '/api/admin/files',
+  path: '/api/admin/files',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminLoginRoute = ApiAdminLoginRouteImport.update({
+  id: '/api/admin/login',
+  path: '/api/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminLogoutRoute = ApiAdminLogoutRouteImport.update({
+  id: '/api/admin/logout',
+  path: '/api/admin/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminSessionRoute = ApiAdminSessionRouteImport.update({
+  id: '/api/admin/session',
+  path: '/api/admin/session',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiApplicationsIndexRoute = ApiApplicationsIndexRouteImport.update({
+  id: '/api/applications/',
+  path: '/api/applications/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCandidatesTokenRoute = ApiCandidatesTokenRouteImport.update({
   id: '/api/candidates/$token',
   path: '/api/candidates/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminApplicationsIndexRoute =
+  ApiAdminApplicationsIndexRouteImport.update({
+    id: '/api/admin/applications/',
+    path: '/api/admin/applications/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAdminApplicationsTokenRoute =
+  ApiAdminApplicationsTokenRouteImport.update({
+    id: '/api/admin/applications/$token',
+    path: '/api/admin/applications/$token',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiApplicationsTokenIndexRoute =
+  ApiApplicationsTokenIndexRouteImport.update({
+    id: '/api/applications/$token/',
+    path: '/api/applications/$token/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiApplicationsTokenAssessmentRoute =
+  ApiApplicationsTokenAssessmentRouteImport.update({
+    id: '/api/applications/$token/assessment',
+    path: '/api/applications/$token/assessment',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/avaliacao': typeof AvaliacaoRoute
+  '/candidatura': typeof CandidaturaRoute
+  '/inscricao': typeof InscricaoRoute
   '/integracao': typeof IntegracaoRoute
   '/api/config': typeof ApiConfigRoute
+  '/api/admin/files': typeof ApiAdminFilesRoute
+  '/api/admin/login': typeof ApiAdminLoginRoute
+  '/api/admin/logout': typeof ApiAdminLogoutRoute
+  '/api/admin/session': typeof ApiAdminSessionRoute
   '/api/candidates/$token': typeof ApiCandidatesTokenRoute
+  '/api/applications/': typeof ApiApplicationsIndexRoute
+  '/api/admin/applications/$token': typeof ApiAdminApplicationsTokenRoute
+  '/api/applications/$token/assessment': typeof ApiApplicationsTokenAssessmentRoute
+  '/api/admin/applications/': typeof ApiAdminApplicationsIndexRoute
+  '/api/applications/$token/': typeof ApiApplicationsTokenIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/avaliacao': typeof AvaliacaoRoute
+  '/candidatura': typeof CandidaturaRoute
+  '/inscricao': typeof InscricaoRoute
   '/integracao': typeof IntegracaoRoute
   '/api/config': typeof ApiConfigRoute
+  '/api/admin/files': typeof ApiAdminFilesRoute
+  '/api/admin/login': typeof ApiAdminLoginRoute
+  '/api/admin/logout': typeof ApiAdminLogoutRoute
+  '/api/admin/session': typeof ApiAdminSessionRoute
   '/api/candidates/$token': typeof ApiCandidatesTokenRoute
+  '/api/applications': typeof ApiApplicationsIndexRoute
+  '/api/admin/applications/$token': typeof ApiAdminApplicationsTokenRoute
+  '/api/applications/$token/assessment': typeof ApiApplicationsTokenAssessmentRoute
+  '/api/admin/applications': typeof ApiAdminApplicationsIndexRoute
+  '/api/applications/$token': typeof ApiApplicationsTokenIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/avaliacao': typeof AvaliacaoRoute
+  '/candidatura': typeof CandidaturaRoute
+  '/inscricao': typeof InscricaoRoute
   '/integracao': typeof IntegracaoRoute
   '/api/config': typeof ApiConfigRoute
+  '/api/admin/files': typeof ApiAdminFilesRoute
+  '/api/admin/login': typeof ApiAdminLoginRoute
+  '/api/admin/logout': typeof ApiAdminLogoutRoute
+  '/api/admin/session': typeof ApiAdminSessionRoute
   '/api/candidates/$token': typeof ApiCandidatesTokenRoute
+  '/api/applications/': typeof ApiApplicationsIndexRoute
+  '/api/admin/applications/$token': typeof ApiAdminApplicationsTokenRoute
+  '/api/applications/$token/assessment': typeof ApiApplicationsTokenAssessmentRoute
+  '/api/admin/applications/': typeof ApiAdminApplicationsIndexRoute
+  '/api/applications/$token/': typeof ApiApplicationsTokenIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/integracao' | '/api/config' | '/api/candidates/$token'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/avaliacao'
+    | '/candidatura'
+    | '/inscricao'
+    | '/integracao'
+    | '/api/config'
+    | '/api/admin/files'
+    | '/api/admin/login'
+    | '/api/admin/logout'
+    | '/api/admin/session'
+    | '/api/candidates/$token'
+    | '/api/applications/'
+    | '/api/admin/applications/$token'
+    | '/api/applications/$token/assessment'
+    | '/api/admin/applications/'
+    | '/api/applications/$token/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/integracao' | '/api/config' | '/api/candidates/$token'
+  to:
+    | '/'
+    | '/admin'
+    | '/avaliacao'
+    | '/candidatura'
+    | '/inscricao'
+    | '/integracao'
+    | '/api/config'
+    | '/api/admin/files'
+    | '/api/admin/login'
+    | '/api/admin/logout'
+    | '/api/admin/session'
+    | '/api/candidates/$token'
+    | '/api/applications'
+    | '/api/admin/applications/$token'
+    | '/api/applications/$token/assessment'
+    | '/api/admin/applications'
+    | '/api/applications/$token'
   id:
-    '__root__' | '/' | '/integracao' | '/api/config' | '/api/candidates/$token'
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/avaliacao'
+    | '/candidatura'
+    | '/inscricao'
+    | '/integracao'
+    | '/api/config'
+    | '/api/admin/files'
+    | '/api/admin/login'
+    | '/api/admin/logout'
+    | '/api/admin/session'
+    | '/api/candidates/$token'
+    | '/api/applications/'
+    | '/api/admin/applications/$token'
+    | '/api/applications/$token/assessment'
+    | '/api/admin/applications/'
+    | '/api/applications/$token/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  AvaliacaoRoute: typeof AvaliacaoRoute
+  CandidaturaRoute: typeof CandidaturaRoute
+  InscricaoRoute: typeof InscricaoRoute
   IntegracaoRoute: typeof IntegracaoRoute
   ApiConfigRoute: typeof ApiConfigRoute
+  ApiAdminFilesRoute: typeof ApiAdminFilesRoute
+  ApiAdminLoginRoute: typeof ApiAdminLoginRoute
+  ApiAdminLogoutRoute: typeof ApiAdminLogoutRoute
+  ApiAdminSessionRoute: typeof ApiAdminSessionRoute
   ApiCandidatesTokenRoute: typeof ApiCandidatesTokenRoute
+  ApiApplicationsIndexRoute: typeof ApiApplicationsIndexRoute
+  ApiAdminApplicationsTokenRoute: typeof ApiAdminApplicationsTokenRoute
+  ApiApplicationsTokenAssessmentRoute: typeof ApiApplicationsTokenAssessmentRoute
+  ApiAdminApplicationsIndexRoute: typeof ApiAdminApplicationsIndexRoute
+  ApiApplicationsTokenIndexRoute: typeof ApiApplicationsTokenIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -77,6 +262,34 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/avaliacao': {
+      id: '/avaliacao'
+      path: '/avaliacao'
+      fullPath: '/avaliacao'
+      preLoaderRoute: typeof AvaliacaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/candidatura': {
+      id: '/candidatura'
+      path: '/candidatura'
+      fullPath: '/candidatura'
+      preLoaderRoute: typeof CandidaturaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inscricao': {
+      id: '/inscricao'
+      path: '/inscricao'
+      fullPath: '/inscricao'
+      preLoaderRoute: typeof InscricaoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/integracao': {
@@ -93,6 +306,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiConfigRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/files': {
+      id: '/api/admin/files'
+      path: '/api/admin/files'
+      fullPath: '/api/admin/files'
+      preLoaderRoute: typeof ApiAdminFilesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/login': {
+      id: '/api/admin/login'
+      path: '/api/admin/login'
+      fullPath: '/api/admin/login'
+      preLoaderRoute: typeof ApiAdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/logout': {
+      id: '/api/admin/logout'
+      path: '/api/admin/logout'
+      fullPath: '/api/admin/logout'
+      preLoaderRoute: typeof ApiAdminLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/session': {
+      id: '/api/admin/session'
+      path: '/api/admin/session'
+      fullPath: '/api/admin/session'
+      preLoaderRoute: typeof ApiAdminSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/applications/': {
+      id: '/api/applications/'
+      path: '/api/applications'
+      fullPath: '/api/applications/'
+      preLoaderRoute: typeof ApiApplicationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/candidates/$token': {
       id: '/api/candidates/$token'
       path: '/api/candidates/$token'
@@ -100,14 +348,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCandidatesTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/applications/': {
+      id: '/api/admin/applications/'
+      path: '/api/admin/applications'
+      fullPath: '/api/admin/applications/'
+      preLoaderRoute: typeof ApiAdminApplicationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/applications/$token': {
+      id: '/api/admin/applications/$token'
+      path: '/api/admin/applications/$token'
+      fullPath: '/api/admin/applications/$token'
+      preLoaderRoute: typeof ApiAdminApplicationsTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/applications/$token/': {
+      id: '/api/applications/$token/'
+      path: '/api/applications/$token'
+      fullPath: '/api/applications/$token/'
+      preLoaderRoute: typeof ApiApplicationsTokenIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/applications/$token/assessment': {
+      id: '/api/applications/$token/assessment'
+      path: '/api/applications/$token/assessment'
+      fullPath: '/api/applications/$token/assessment'
+      preLoaderRoute: typeof ApiApplicationsTokenAssessmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  AvaliacaoRoute: AvaliacaoRoute,
+  CandidaturaRoute: CandidaturaRoute,
+  InscricaoRoute: InscricaoRoute,
   IntegracaoRoute: IntegracaoRoute,
   ApiConfigRoute: ApiConfigRoute,
+  ApiAdminFilesRoute: ApiAdminFilesRoute,
+  ApiAdminLoginRoute: ApiAdminLoginRoute,
+  ApiAdminLogoutRoute: ApiAdminLogoutRoute,
+  ApiAdminSessionRoute: ApiAdminSessionRoute,
   ApiCandidatesTokenRoute: ApiCandidatesTokenRoute,
+  ApiApplicationsIndexRoute: ApiApplicationsIndexRoute,
+  ApiAdminApplicationsTokenRoute: ApiAdminApplicationsTokenRoute,
+  ApiApplicationsTokenAssessmentRoute: ApiApplicationsTokenAssessmentRoute,
+  ApiAdminApplicationsIndexRoute: ApiAdminApplicationsIndexRoute,
+  ApiApplicationsTokenIndexRoute: ApiApplicationsTokenIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

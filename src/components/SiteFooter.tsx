@@ -1,5 +1,6 @@
 import { isSafeHttpUrl } from "@/lib/format";
 import { usePortal } from "@/lib/portal";
+import type { ShellPage } from "@/components/SiteHeader";
 
 const LINKS = [
   ["privacyUrl", "Privacidade"],
@@ -7,13 +8,16 @@ const LINKS = [
   ["contactUrl", "Contato"],
 ] as const;
 
-export function SiteFooter({ page }: { page: "approval" | "integration" }) {
+const NOTES: Record<ShellPage, string> = {
+  approval: "Comunicação destinada ao candidato selecionado.",
+  integration: "Dados tratados exclusivamente para fins admissionais.",
+  recruitment: "Dados tratados exclusivamente para fins de recrutamento e admissão.",
+};
+
+export function SiteFooter({ page }: { page: ShellPage }) {
   const { config, portalName } = usePortal();
   const year = new Date().getFullYear();
-  const note =
-    page === "integration"
-      ? "Dados tratados exclusivamente para fins admissionais."
-      : "Comunicação destinada ao candidato selecionado.";
+  const note = NOTES[page];
   const availableLinks = LINKS.filter(([key]) => isSafeHttpUrl(config?.[key]));
 
   return (

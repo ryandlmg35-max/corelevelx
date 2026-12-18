@@ -1,16 +1,23 @@
 import type { ReactNode } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { SiteHeader, type ShellPage } from "@/components/SiteHeader";
 import { usePortal } from "@/lib/portal";
+
+const RECRUITMENT_PATHS = new Set(["/inscricao", "/candidatura", "/avaliacao"]);
 
 export function PortalShell({ children }: { children: ReactNode }) {
   const { loading, error, reload } = usePortal();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const page =
+
+  const page: ShellPage =
     pathname === "/integracao" || pathname.startsWith("/integracao/")
       ? "integration"
-      : "approval";
+      : RECRUITMENT_PATHS.has(pathname) ||
+          pathname.startsWith("/candidatura/") ||
+          pathname.startsWith("/avaliacao/")
+        ? "recruitment"
+        : "approval";
 
   return (
     <div className={`portal-shell portal-${page}`}>

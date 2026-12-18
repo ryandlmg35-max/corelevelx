@@ -1,5 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { fetchPortalApi } from "@/lib/origin";
+import { getApplication } from "@/server/recruitment-store";
+import { StorageConfigError } from "@/server/storage-config";
+
+const STATUS_MAP: Record<string, string> = {
+  aprovado: "approved",
+  reprovado: "closed",
+};
 
 export const Route = createFileRoute("/api/candidates/$token")({
   server: {
@@ -17,6 +24,27 @@ export const Route = createFileRoute("/api/candidates/$token")({
             },
             { status: 400, headers: { "Cache-Control": "no-store" } },
           );
+        }
+
+        try {
+          const record = await getApplication(token);
+          if (record) {
+            return Response.json(
+              {
+                candidate: {
+                  name: record.data.personal.fullName,
+                  protocol: record.protocol,
+                  job_title: record.data.interest.jobTitle,
+                  status: STATUS_MAP[record.status] ?? "pending",
+                },
+              },
+              { headers: { "Cache-Control": "no-store" } },
+            );
+          }
+        } catch (cause) {
+          if (!(cause instanceof StorageConfigError)) {
+            console.error("[portal] falha ao consultar candidatura no armazenamento local:", cause);
+          }
         }
 
         try {
