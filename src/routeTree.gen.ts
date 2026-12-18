@@ -15,6 +15,7 @@ import { Route as AvaliacaoRouteImport } from './routes/avaliacao'
 import { Route as CandidaturaRouteImport } from './routes/candidatura'
 import { Route as InscricaoRouteImport } from './routes/inscricao'
 import { Route as IntegracaoRouteImport } from './routes/integracao'
+import { Route as MinhasCandidaturasRouteImport } from './routes/minhas-candidaturas'
 import { Route as ApiConfigRouteImport } from './routes/api/config'
 import { Route as ApiAdminFilesRouteImport } from './routes/api/admin/files'
 import { Route as ApiAdminLoginRouteImport } from './routes/api/admin/login'
@@ -55,6 +56,11 @@ const InscricaoRoute = InscricaoRouteImport.update({
 const IntegracaoRoute = IntegracaoRouteImport.update({
   id: '/integracao',
   path: '/integracao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MinhasCandidaturasRoute = MinhasCandidaturasRouteImport.update({
+  id: '/minhas-candidaturas',
+  path: '/minhas-candidaturas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiConfigRoute = ApiConfigRouteImport.update({
@@ -124,6 +130,7 @@ export interface FileRoutesByFullPath {
   '/candidatura': typeof CandidaturaRoute
   '/inscricao': typeof InscricaoRoute
   '/integracao': typeof IntegracaoRoute
+  '/minhas-candidaturas': typeof MinhasCandidaturasRoute
   '/api/config': typeof ApiConfigRoute
   '/api/admin/files': typeof ApiAdminFilesRoute
   '/api/admin/login': typeof ApiAdminLoginRoute
@@ -143,6 +150,7 @@ export interface FileRoutesByTo {
   '/candidatura': typeof CandidaturaRoute
   '/inscricao': typeof InscricaoRoute
   '/integracao': typeof IntegracaoRoute
+  '/minhas-candidaturas': typeof MinhasCandidaturasRoute
   '/api/config': typeof ApiConfigRoute
   '/api/admin/files': typeof ApiAdminFilesRoute
   '/api/admin/login': typeof ApiAdminLoginRoute
@@ -163,6 +171,7 @@ export interface FileRoutesById {
   '/candidatura': typeof CandidaturaRoute
   '/inscricao': typeof InscricaoRoute
   '/integracao': typeof IntegracaoRoute
+  '/minhas-candidaturas': typeof MinhasCandidaturasRoute
   '/api/config': typeof ApiConfigRoute
   '/api/admin/files': typeof ApiAdminFilesRoute
   '/api/admin/login': typeof ApiAdminLoginRoute
@@ -184,6 +193,7 @@ export interface FileRouteTypes {
     | '/candidatura'
     | '/inscricao'
     | '/integracao'
+    | '/minhas-candidaturas'
     | '/api/config'
     | '/api/admin/files'
     | '/api/admin/login'
@@ -203,6 +213,7 @@ export interface FileRouteTypes {
     | '/candidatura'
     | '/inscricao'
     | '/integracao'
+    | '/minhas-candidaturas'
     | '/api/config'
     | '/api/admin/files'
     | '/api/admin/login'
@@ -222,6 +233,7 @@ export interface FileRouteTypes {
     | '/candidatura'
     | '/inscricao'
     | '/integracao'
+    | '/minhas-candidaturas'
     | '/api/config'
     | '/api/admin/files'
     | '/api/admin/login'
@@ -242,6 +254,7 @@ export interface RootRouteChildren {
   CandidaturaRoute: typeof CandidaturaRoute
   InscricaoRoute: typeof InscricaoRoute
   IntegracaoRoute: typeof IntegracaoRoute
+  MinhasCandidaturasRoute: typeof MinhasCandidaturasRoute
   ApiConfigRoute: typeof ApiConfigRoute
   ApiAdminFilesRoute: typeof ApiAdminFilesRoute
   ApiAdminLoginRoute: typeof ApiAdminLoginRoute
@@ -297,6 +310,13 @@ declare module '@tanstack/react-router' {
       path: '/integracao'
       fullPath: '/integracao'
       preLoaderRoute: typeof IntegracaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/minhas-candidaturas': {
+      id: '/minhas-candidaturas'
+      path: '/minhas-candidaturas'
+      fullPath: '/minhas-candidaturas'
+      preLoaderRoute: typeof MinhasCandidaturasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/config': {
@@ -386,6 +406,7 @@ const rootRouteChildren: RootRouteChildren = {
   CandidaturaRoute: CandidaturaRoute,
   InscricaoRoute: InscricaoRoute,
   IntegracaoRoute: IntegracaoRoute,
+  MinhasCandidaturasRoute: MinhasCandidaturasRoute,
   ApiConfigRoute: ApiConfigRoute,
   ApiAdminFilesRoute: ApiAdminFilesRoute,
   ApiAdminLoginRoute: ApiAdminLoginRoute,

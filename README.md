@@ -6,12 +6,13 @@ O fluxo completo é: **Inscrição → Avaliação → Aprovação → Admissão
 
 ## Páginas
 
-- `/inscricao` — formulário de inscrição com dados pessoais, currículo, área, vaga, cidade de atuação e disponibilidade de horário. Ao enviar, exibe o protocolo e o link individual de acompanhamento.
+- `/inscricao` — formulário de inscrição com dados pessoais, currículo, área, vaga, cidade de atuação e disponibilidade de horário. Ao enviar, exibe o protocolo e o link individual de acompanhamento, e salva a candidatura no navegador do candidato.
+- `/minhas-candidaturas` — aba com as candidaturas salvas no navegador (armazenamento local do próprio candidato): mostra o status atualizado de cada uma, permite remover o atalho e voltar ao acompanhamento sem precisar guardar o link. Candidaturas abertas por link também são salvas automaticamente nesse navegador.
 - `/candidatura?c=<token>` — acompanhamento da candidatura: etapas, status, histórico, documentos enviados, links para avaliação/admissão e orientações.
 - `/avaliacao?c=<token>` — questionário de avaliação com perguntas dinâmicas (trajetória, empregos anteriores, objetivos, motivação, perguntas da área e da vaga) e envio dos documentos exigidos conforme a vaga.
 - `/` — área de admissão do candidato aprovado. Acesso somente pelo link individual (`/?c=<token>`); sem token, o portal redireciona para `/inscricao`, a página principal.
 - `/integracao` — integração admissional, documentos, endereço e orientações; o botão **Pagar taxa via Pix** abre o pagamento via Pix com QR Code e código copia e cola.
-- `/admin` — painel administrativo protegido por senha: login, métricas, filtros por status, busca, tabela de candidaturas, detalhes (currículo, respostas, documentos, histórico), ações de **liberar avaliação / aprovar / reprovar / reabrir**, download de arquivos e links/mensagem prontos para enviar ao candidato.
+- `/admin` — painel administrativo protegido por senha: login, métricas, filtros por status, busca, tabela de candidaturas, detalhes (currículo, respostas, documentos, histórico), ações de **liberar avaliação / aprovar / reprovar / reabrir**, download de arquivos e links/mensagem prontos para enviar ao candidato. Acesso em `/admin` com a senha definida em `ADMIN_PASSWORD` no ambiente (no servidor local de exemplo, `teste123`).
 
 O parâmetro `?c=<token>` é preservado entre as páginas de admissão e integração. O endpoint `/api/candidates/:token` consulta primeiro as candidaturas armazenadas neste portal (mapeando `aprovado` → `approved`, `reprovado` → `closed` e os demais status → `pending`) e, se não houver registro local, encaminha a consulta à API original em `rhservicos.org`. `/api/config` também encaminha a configuração à API original, usando a configuração padrão do portal se ela estiver indisponível.
 

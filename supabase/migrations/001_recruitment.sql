@@ -29,6 +29,7 @@ create index if not exists recruitment_applications_created_at_idx
 alter table public.recruitment_applications enable row level security;
 
 revoke all on table public.recruitment_applications from anon, authenticated;
+grant all on table public.recruitment_applications to service_role;
 
 -- Bucket privado para currículos e documentos.
 -- Uploads e downloads são feitos pelo servidor; o bucket não deve ser público.

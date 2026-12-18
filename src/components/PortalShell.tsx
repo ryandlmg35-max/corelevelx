@@ -4,7 +4,12 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader, type ShellPage } from "@/components/SiteHeader";
 import { usePortal } from "@/lib/portal";
 
-const RECRUITMENT_PATHS = new Set(["/inscricao", "/candidatura", "/avaliacao"]);
+const RECRUITMENT_PATHS = new Set([
+  "/inscricao",
+  "/candidatura",
+  "/avaliacao",
+  "/minhas-candidaturas",
+]);
 
 export function PortalShell({ children }: { children: ReactNode }) {
   const { loading, error, reload } = usePortal();

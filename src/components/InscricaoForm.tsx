@@ -28,6 +28,7 @@ import {
   onlyDigits,
 } from "@/lib/recruitment-types";
 import { copyToClipboard, readApiMessage } from "@/lib/client";
+import { saveApplication } from "@/lib/saved-applications";
 
 const INITIAL_FORM = {
   fullName: "",
@@ -311,6 +312,16 @@ export function InscricaoForm() {
           "A inscrição foi processada, mas o link de acompanhamento não foi retornado. Fale com o RH.",
         );
       }
+      const areaName = AREAS.find((area) => area.id === form.areaId)?.name ?? "";
+      const cityLabel = cityOptions.find((city) => city.id === form.cityId)?.label ?? "";
+      saveApplication({
+        token,
+        protocol,
+        fullName: form.fullName.trim(),
+        jobTitle: selectedJob?.title ?? "",
+        areaName,
+        cityLabel,
+      });
       setResult({
         token,
         protocol,
@@ -364,7 +375,9 @@ export function InscricaoForm() {
 
         <div className="notice info">
           <strong>Guarde este link.</strong> Ele é a sua chave de acesso para acompanhar o
-          processo e enviar a avaliação. Não compartilhe o endereço com outras pessoas.
+          processo e enviar a avaliação em qualquer aparelho. Também salvamos esta candidatura
+          neste navegador, na aba <strong>Minhas candidaturas</strong>. Não compartilhe o
+          endereço com outras pessoas.
         </div>
 
         <div className="link-box">
@@ -385,6 +398,9 @@ export function InscricaoForm() {
           <button type="button" className="button button-secondary" onClick={() => void copyTrackingLink()}>
             Copiar link de acompanhamento
           </button>
+          <Link to="/minhas-candidaturas" className="button button-ghost">
+            Minhas candidaturas
+          </Link>
         </div>
         <p className="form-note" role="status" aria-live="polite">
           {copyStatus ||

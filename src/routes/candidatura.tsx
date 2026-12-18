@@ -17,6 +17,7 @@ import {
   useDocumentTitle,
   usePortal,
 } from "@/lib/portal";
+import { saveApplicationFromPublic } from "@/lib/saved-applications";
 
 export const Route = createFileRoute("/candidatura")({
   head: () => ({
@@ -96,6 +97,7 @@ function TrackingPage() {
       if (!payload?.application || typeof payload.application !== "object") {
         throw new Error("Não foi possível consultar a candidatura agora. Tente novamente.");
       }
+      saveApplicationFromPublic(payload.application);
       setState({ application: payload.application, loading: false, error: "" });
     } catch (cause) {
       setState((previous) => ({
@@ -133,16 +135,24 @@ function TrackingPage() {
         <p className="state-lead">
           O acompanhamento é feito por um <strong>link individual</strong>, gerado no momento da
           inscrição. Ele contém um código único de acesso e permite consultar o status, enviar a
-          avaliação e seguir para a admissão.
+          avaliação e seguir para a admissão. Ao se inscrever ou abrir o link neste navegador, a
+          candidatura também fica salva em <strong>Minhas candidaturas</strong>.
         </p>
         <ul className="state-list">
           <li>O link aparece na confirmação da inscrição e também pode ser enviado pelo RH.</li>
+          <li>
+            Neste navegador, você pode voltar pelo menu <strong>Minhas candidaturas</strong> sem
+            precisar guardar o link.
+          </li>
           <li>Guarde-o com cuidado: ele é pessoal e dá acesso aos seus dados.</li>
           <li>Se você ainda não se inscreveu, comece pela página de inscrição.</li>
         </ul>
         <div className="state-actions">
           <Link to="/inscricao" className="button button-primary">
             Fazer inscrição
+          </Link>
+          <Link to="/minhas-candidaturas" className="button button-secondary">
+            Minhas candidaturas
           </Link>
         </div>
         <p className="form-note">
@@ -165,8 +175,8 @@ function TrackingPage() {
           <Link to="/inscricao" className="button button-primary">
             Ir para a inscrição
           </Link>
-          <Link to="/candidatura" className="button button-secondary">
-            Entender o acompanhamento
+          <Link to="/minhas-candidaturas" className="button button-secondary">
+            Ver minhas candidaturas salvas
           </Link>
         </div>
       </section>

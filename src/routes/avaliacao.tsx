@@ -15,6 +15,7 @@ import {
   useDocumentTitle,
   usePortal,
 } from "@/lib/portal";
+import { saveApplicationFromPublic } from "@/lib/saved-applications";
 
 export const Route = createFileRoute("/avaliacao")({
   head: () => ({
@@ -66,6 +67,7 @@ function AssessmentPage() {
       if (!payload?.application || typeof payload.application !== "object") {
         throw new Error("Não foi possível carregar a avaliação agora. Tente novamente.");
       }
+      saveApplicationFromPublic(payload.application);
       setState({ application: payload.application, loading: false, error: "" });
     } catch (cause) {
       setState((previous) => ({
@@ -111,7 +113,10 @@ function AssessmentPage() {
           <Link to="/candidatura" className="button button-primary">
             Ir para o acompanhamento
           </Link>
-          <Link to="/inscricao" className="button button-secondary">
+          <Link to="/minhas-candidaturas" className="button button-secondary">
+            Minhas candidaturas
+          </Link>
+          <Link to="/inscricao" className="button button-ghost">
             Fazer inscrição
           </Link>
         </div>
