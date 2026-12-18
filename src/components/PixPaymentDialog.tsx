@@ -6,12 +6,9 @@ import {
   PIX_MERCHANT_CITY,
   PIX_MERCHANT_NAME,
   buildPixPayload,
+  formatPixKey,
   normalizePixAmount,
 } from "@/lib/pix";
-
-function formatPixKey(key: string): string {
-  return key.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, "$1.$2.$3-$4");
-}
 
 export function PixPaymentDialog({
   open,
@@ -31,6 +28,7 @@ export function PixPaymentDialog({
   const [copyMessage, setCopyMessage] = useState("");
 
   const pixAmount = normalizePixAmount(amount);
+  const amountLabel = formatBRL(pixAmount);
   const payload = useMemo(
     () =>
       buildPixPayload({
@@ -58,7 +56,7 @@ export function PixPaymentDialog({
       errorCorrectionLevel: "M",
       margin: 2,
       width: 360,
-      color: { dark: "#12252b", light: "#ffffff" },
+      color: { dark: "#10272c", light: "#ffffff" },
     })
       .then((url) => {
         if (active) setQrDataUrl(url);
@@ -140,70 +138,101 @@ export function PixPaymentDialog({
       onClick={handleBackdropClick}
     >
       <div className="pix-dialog-body">
-        <button
-          type="button"
-          className="pix-close"
-          aria-label="Fechar pagamento Pix"
-          onClick={onClose}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            aria-hidden="true"
+        <div className="pix-dialog-head">
+          <div>
+            <p className="pix-eyebrow">Pagamento via Pix</p>
+            <h2 id="pix-title">Taxa de exame toxicológico</h2>
+          </div>
+          <button
+            type="button"
+            className="pix-close"
+            aria-label="Fechar pagamento Pix"
+            onClick={onClose}
           >
-            <path d="M6 6l12 12M18 6 6 18" />
-          </svg>
-        </button>
-
-        <p className="pix-eyebrow">Pagamento via Pix</p>
-        <h2 id="pix-title">Pague com Pix</h2>
-        <p id="pix-description" className="pix-description">
-          Escaneie o QR Code no app do seu banco ou copie o código Pix abaixo.
-        </p>
-
-        <p className="pix-amount">
-          Valor: <strong>{formatBRL(pixAmount)}</strong>
-        </p>
-
-        <div className="pix-qr-wrap">
-          {qrDataUrl ? (
-            <img src={qrDataUrl} alt={`QR Code Pix de ${formatBRL(pixAmount)}`} />
-          ) : (
-            <span className="pix-qr-placeholder">
-              {qrError || "Gerando QR Code…"}
-            </span>
-          )}
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
         </div>
 
-        <label className="pix-code-label" htmlFor="pix-code">
-          Pix copia e cola
-        </label>
-        <textarea
-          ref={codeRef}
-          id="pix-code"
-          className="pix-code-field"
-          readOnly
-          rows={3}
-          value={payload}
-          aria-label="Código Pix copia e cola"
-          onFocus={(event) => event.currentTarget.select()}
-        />
-
-        <button
-          type="button"
-          className={`pix-copy-button${copied ? " copied" : ""}`}
-          onClick={() => void copyCode()}
-        >
-          {copied ? "Código copiado!" : "Copiar código Pix"}
-        </button>
-        <p className="pix-copy-status" role="status" aria-live="polite">
-          {copyMessage}
+        <p id="pix-description" className="pix-description">
+          Escaneie o QR Code no app do seu banco ou use o Pix copia e cola. Confira os dados do
+          recebedor antes de confirmar.
         </p>
 
+        <div className="pix-summary" aria-label="Resumo do pagamento">
+          <div className="pix-summary-item">
+            <span>Valor</span>
+            <strong>{amountLabel}</strong>
+          </div>
+          <div className="pix-summary-item">
+            <span>Forma de pagamento</span>
+            <strong>Pix</strong>
+          </div>
+          <div className="pix-summary-item">
+            <span>Recebedor</span>
+            <strong>{PIX_MERCHANT_NAME}</strong>
+          </div>
+          <div className="pix-summary-item">
+            <span>Chave Pix (CPF)</span>
+            <strong>{formatPixKey(PIX_KEY)}</strong>
+          </div>
+        </div>
+
+        <div className="pix-qr-layout">
+          <div className="pix-qr-wrap">
+            {qrDataUrl ? (
+              <img src={qrDataUrl} alt={`QR Code Pix de ${amountLabel}`} />
+            ) : (
+              <span className="pix-qr-placeholder">
+                {qrError || "Gerando QR Code…"}
+              </span>
+            )}
+          </div>
+          <div className="pix-instructions">
+            <h3>Como pagar</h3>
+            <ol>
+              <li>Abra o app do seu banco e escolha pagar com Pix.</li>
+              <li>Escaneie o QR Code ou escolha Pix copia e cola.</li>
+              <li>Confira o valor e o recebedor antes de concluir.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div className="pix-copy-section">
+          <label className="pix-code-label" htmlFor="pix-code">
+            Pix copia e cola
+          </label>
+          <textarea
+            ref={codeRef}
+            id="pix-code"
+            className="pix-code-field"
+            readOnly
+            rows={3}
+            value={payload}
+            aria-label="Código Pix copia e cola"
+            onFocus={(event) => event.currentTarget.select()}
+          />
+          <button
+            type="button"
+            className={`pix-copy-button${copied ? " copied" : ""}`}
+            onClick={() => void copyCode()}
+          >
+            {copied ? "Código copiado!" : "Copiar código Pix"}
+          </button>
+          <p className="pix-copy-status" role="status" aria-live="polite">
+            {copyMessage}
+          </p>
+        </div>
+
         <p className="pix-key">
-          Chave Pix (CPF): <strong>{formatPixKey(PIX_KEY)}</strong>
+          Pagamento único destinado à taxa de exame toxicológico.
         </p>
       </div>
     </dialog>

@@ -6,6 +6,7 @@ export type ApprovalCopy = {
   lead: string;
   statusTitle: string;
   statusText: string;
+  statusBadge: string;
   progress: string;
   summaryStatus: string;
   ctaTitle: string;
@@ -21,43 +22,51 @@ export function ApprovalHero({
   confirmed: boolean;
 }) {
   return (
-    <section className="hero" aria-labelledby="titulo-principal">
-      <div className="hero-content">
-        <p className="eyebrow">
-          <span className="eyebrow-dot"></span> {copy.eyebrow}
-        </p>
+    <section className="approval-intro" aria-labelledby="titulo-principal">
+      <div className="approval-copy">
+        <p className="page-kicker">{copy.eyebrow}</p>
         <h1 id="titulo-principal">{copy.title}</h1>
-        <p className="hero-lead">
+        <p className="page-lead">
           <strong>Olá, {candidate?.name ?? "candidato(a)"}.</strong> {copy.lead}
         </p>
+        <div className="meta-list">
+          <div className="meta-item">
+            Processo
+            <strong>Seletivo</strong>
+          </div>
+          <div className="meta-item">
+            Etapa atual
+            <strong>{confirmed ? "Integração admissional" : "Acompanhamento"}</strong>
+          </div>
+        </div>
       </div>
 
-      <aside className="status-panel" aria-label="Status da candidatura">
-        <div>
-          <div
-            className="status-icon grid size-[58px] place-items-center rounded-[18px] bg-[#dff8e9] text-success-700"
-            aria-hidden="true"
-          >
-            <svg
-              className="size-[30px]"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
+      <aside
+        className={`status-card ${confirmed ? "is-confirmed" : "is-neutral"}`}
+        aria-label="Status da candidatura"
+      >
+        <div className="status-card-top">
+          <div className="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               {confirmed ? (
                 <path d="m5 12 4 4L19 6" />
               ) : (
-                <circle cx="12" cy="12" r="8" />
+                <>
+                  <circle cx="12" cy="12" r="8" />
+                  <path d="M12 8v4l2.5 1.5" />
+                </>
               )}
             </svg>
           </div>
-          <h2>{copy.statusTitle}</h2>
-          <p>{copy.statusText}</p>
+          <span className={`status-badge${confirmed ? "" : " neutral"}`}>
+            {copy.statusBadge}
+          </span>
         </div>
+        <h2>{copy.statusTitle}</h2>
+        <p>{copy.statusText}</p>
         <div className="protocol">
-          Protocolo do processo
-          <strong id="protocolCode">{candidate?.protocol || "RH-2026-223524"}</strong>
+          <span>Protocolo do processo</span>
+          <strong id="protocolCode">{candidate?.protocol || "—"}</strong>
         </div>
       </aside>
     </section>

@@ -15,6 +15,10 @@ function emvField(id: string, value: string): string {
   return `${id}${String(value.length).padStart(2, "0")}${value}`;
 }
 
+export function formatPixKey(key: string): string {
+  return key.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, "$1.$2.$3-$4");
+}
+
 export function crc16Ccitt(payload: string): string {
   let crc = 0xffff;
   for (let index = 0; index < payload.length; index += 1) {

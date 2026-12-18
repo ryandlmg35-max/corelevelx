@@ -24,27 +24,19 @@ const BENEFITS = [
 
 export function BenefitsSection() {
   return (
-    <section className="section" aria-labelledby="beneficios-title">
+    <section className="benefits-section" aria-labelledby="beneficios-title">
       <div className="section-heading">
-        <div>
-          <h2 id="beneficios-title">Benefícios apresentados</h2>
-          <p>
-            Os itens abaixo devem ser confirmados na proposta e nos documentos oficiais da
-            contratação.
-          </p>
-        </div>
+        <h2 id="beneficios-title">Benefícios informados na seleção</h2>
+        <p>
+          Os itens abaixo foram apresentados no processo seletivo e devem ser confirmados na
+          proposta oficial.
+        </p>
       </div>
       <div className="benefits-grid">
         {BENEFITS.map((benefit) => (
           <article key={benefit.title} className="benefit">
-            <div className="benefit-icon">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                aria-hidden="true"
-              >
+            <div className="benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 {benefit.icon.map((path) => (
                   <path key={path} d={path} />
                 ))}

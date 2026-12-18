@@ -14,26 +14,33 @@ export function SiteFooter({ page }: { page: "approval" | "integration" }) {
     page === "integration"
       ? "Dados tratados exclusivamente para fins admissionais."
       : "Comunicação destinada ao candidato selecionado.";
+  const availableLinks = LINKS.filter(([key]) => isSafeHttpUrl(config?.[key]));
 
   return (
     <footer className="site-footer">
-      <span>
-        © {year} {portalName}. {note}
-      </span>
-      <nav aria-label="Links institucionais">
-        {LINKS.map(([key, label]) => {
-          const href = config?.[key];
-          return isSafeHttpUrl(href) ? (
-            <a key={key} href={href} target="_blank" rel="noopener noreferrer">
-              {label}
-            </a>
-          ) : (
-            <a key={key} aria-disabled="true">
-              {label}
-            </a>
-          );
-        })}
-      </nav>
+      <div className="footer-inner">
+        <div className="footer-brand">
+          <strong>{portalName}</strong>
+          <p>
+            © {year} {portalName}. {note}
+          </p>
+        </div>
+        <div className="footer-meta">
+          {availableLinks.length > 0 ? (
+            <nav className="footer-nav" aria-label="Links institucionais">
+              {availableLinks.map(([key, label]) => {
+                const href = config?.[key];
+                return isSafeHttpUrl(href) ? (
+                  <a key={key} href={href} target="_blank" rel="noopener noreferrer">
+                    {label}
+                  </a>
+                ) : null;
+              })}
+            </nav>
+          ) : null}
+          <span>Área do candidato · Uso restrito ao processo seletivo</span>
+        </div>
+      </div>
     </footer>
   );
 }

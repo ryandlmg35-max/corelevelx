@@ -1,5 +1,4 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ApprovalDialog } from "@/components/ApprovalDialog";
 import { ApprovalHero, type ApprovalCopy } from "@/components/ApprovalHero";
 import { BenefitsSection } from "@/components/BenefitsSection";
 import { OpportunitySummary } from "@/components/OpportunitySummary";
@@ -20,15 +19,16 @@ export const Route = createFileRoute("/")({
 });
 
 const CONFIRMED_COPY: ApprovalCopy = {
-  eyebrow: "Processo seletivo concluído",
-  title: "Aprovação confirmada.",
-  lead: "Sua participação foi avaliada e você foi selecionado(a) para seguir para a etapa admissional. Estamos felizes em receber você em nosso time.",
+  eyebrow: "Processo seletivo · Etapa admissional",
+  title: "Acompanhamento da candidatura",
+  lead: "Seu processo seletivo foi concluído e a próxima etapa é a integração admissional. Confira abaixo o resumo e as orientações para continuar.",
   statusTitle: "Candidatura aprovada",
   statusText:
-    "Você está na etapa final. Revise as informações abaixo e prossiga para o preenchimento dos dados de integração.",
-  progress: "Acompanhe as etapas concluídas e o próximo passo da sua admissão.",
-  summaryStatus: "Aprovado(a) — etapa admissional",
-  ctaTitle: "Tudo pronto para a etapa admissional",
+    "Seu processo avançou para a etapa de integração e admissão. Siga as orientações abaixo.",
+  statusBadge: "Aprovado",
+  progress: "Acompanhe as etapas do processo seletivo.",
+  summaryStatus: "Aprovado(a)",
+  ctaTitle: "Próximo passo: integração admissional",
 };
 
 const PENDING_LEAD: Record<string, string> = {
@@ -50,13 +50,16 @@ function ApprovalPage() {
   const copy: ApprovalCopy = confirmed
     ? CONFIRMED_COPY
     : {
-        eyebrow: "Área de acompanhamento",
-        title: status === "closed" ? "Processo encerrado." : "Acompanhe sua candidatura.",
+        eyebrow: "Área do candidato",
+        title:
+          status === "closed" ? "Processo encerrado" : "Acompanhamento da candidatura",
         lead:
           PENDING_LEAD[status] ??
           "Utilize o link individual enviado pelo RH para consultar seu status. As informações gerais da oportunidade estão abaixo.",
         statusTitle: statusLabel ?? "Consulte seu link individual",
         statusText: "O status é informado pelo RH e pode ser acompanhado nesta página.",
+        statusBadge:
+          status === "closed" ? "Encerrado" : status === "pending" ? "Em análise" : "Acompanhamento",
         progress: "Acompanhe as etapas e as orientações do RH.",
         summaryStatus: statusLabel ?? "Consulte o RH",
         ctaTitle: "Orientações de integração",
@@ -79,12 +82,13 @@ function ApprovalPage() {
 
       <ApprovalHero copy={copy} candidate={candidate} confirmed={confirmed} />
 
-      <section className="section progress-card" aria-labelledby="andamento-title">
+      <section className="panel progress-card" aria-labelledby="andamento-title">
         <div className="progress-header">
           <div>
-            <h2 id="andamento-title">Andamento do processo</h2>
+            <h2 id="andamento-title">Etapas do processo</h2>
             <p>{copy.progress}</p>
           </div>
+          <span className="progress-caption">Etapa 4 de 4</span>
         </div>
         <ProcessSteps status={candidate?.status ?? null} preview={preview} />
       </section>
@@ -97,12 +101,17 @@ function ApprovalPage() {
         <div>
           <h2 id="cta-title">{copy.ctaTitle}</h2>
           <p>
-            Na próxima página você poderá conferir os documentos necessários e a reunião prevista
-            para a integração.
+            Na próxima página estão os documentos necessários, o endereço para cadastro e as
+            orientações da etapa admissional.
           </p>
         </div>
-        <Link id="continueButton" className="primary-button" to="/integracao" search={search}>
-          Prosseguir para integração
+        <Link
+          id="continueButton"
+          className="button button-light"
+          to="/integracao"
+          search={search}
+        >
+          Continuar para integração
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -114,8 +123,6 @@ function ApprovalPage() {
           </svg>
         </Link>
       </section>
-
-      <ApprovalDialog />
     </>
   );
 }

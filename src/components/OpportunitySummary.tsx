@@ -4,7 +4,7 @@ import { usePortal } from "@/lib/portal";
 const NEXT_STEPS = [
   {
     title: "Separe os documentos",
-    text: "Tenha os documentos pessoais e comprovantes solicitados.",
+    text: "Tenha em mãos os documentos pessoais e os comprovantes solicitados.",
   },
   {
     title: "Confira a reunião",
@@ -12,7 +12,7 @@ const NEXT_STEPS = [
   },
   {
     title: "Aguarde o agendamento",
-    text: "O RH enviará as orientações oficiais para o exame e a integração.",
+    text: "O RH enviará as orientações oficiais para o exame e para a integração.",
   },
 ];
 
@@ -28,12 +28,11 @@ export function OpportunitySummary({
 
   return (
     <section className="content-grid" aria-label="Resumo e próximos passos">
-      <article className="card">
+      <article className="panel summary-panel">
         <h2>Resumo da oportunidade</h2>
         <p>
-          Confira os principais dados apresentados durante o processo seletivo. Informações finais
-          de cargo, jornada e remuneração devem constar na proposta ou no documento oficial da
-          contratação.
+          Dados registrados durante o processo seletivo. As condições finais de cargo, jornada e
+          remuneração constam na proposta oficial de contratação.
         </p>
         <div className="summary-grid">
           <div className="summary-item">
@@ -53,13 +52,12 @@ export function OpportunitySummary({
             <strong>{status}</strong>
           </div>
         </div>
-        <p className="mt-[14px] mb-0 text-[.76rem] text-ink-500">
-          *Faixa informativa sujeita ao cargo, desempenho, metas e condições previstas na proposta
-          oficial.
+        <p className="summary-note">
+          *Faixa informativa, sujeita às condições previstas na proposta oficial.
         </p>
       </article>
 
-      <aside className="card">
+      <aside className="panel steps-panel">
         <h2>Próximos passos</h2>
         <ol className="next-list">
           {NEXT_STEPS.map((step, index) => (

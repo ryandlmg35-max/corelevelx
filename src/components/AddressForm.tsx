@@ -340,7 +340,7 @@ export function AddressForm({ token = "" }: { token?: string }) {
           {ADDRESS_FIELDS.map((field) => {
             const error = fieldError(field.key);
             return (
-              <div key={field.key} className={`field${field.full ? " full" : ""}`}>
+              <div key={field.key} className={`field field-${field.key}${field.full ? " full" : ""}`}>
                 <label htmlFor={field.key}>
                   {field.label}{" "}
                   {field.optional ? null : (

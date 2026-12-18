@@ -29,17 +29,19 @@ function IntegrationPage() {
 
   return (
     <>
-      <section className="page-title" aria-labelledby="page-title">
-        <div>
-          <p className="eyebrow">Etapa final do processo</p>
+      <section className="page-header" aria-labelledby="page-title">
+        <div className="page-header-copy">
+          <p className="page-kicker">Etapa 4 de 4 · Admissão</p>
           <h1 id="page-title">Integração admissional</h1>
-          <p>
+          <p className="page-lead">
             Revise as orientações e prepare os documentos listados abaixo. O RH utilizará os
             canais oficiais para confirmar o agendamento e as próximas etapas.
           </p>
         </div>
         <div className="candidate-chip">
-          <span>{candidate?.name || "Candidato(a)"}</span>
+          <span>Candidato(a)</span>
+          <strong>{candidate?.name || "Acesso pelo link individual"}</strong>
+          {candidate?.protocol ? <small>Protocolo {candidate.protocol}</small> : null}
         </div>
       </section>
 
@@ -54,13 +56,25 @@ function IntegrationPage() {
         </p>
       ) : null}
 
-      <section className="progress-card" aria-label="Andamento do processo">
-        <ProcessSteps variant="integration" status={candidate?.status ?? null} preview={preview} />
+      <section className="panel progress-card" aria-label="Andamento do processo">
+        <div className="progress-header">
+          <div>
+            <h2>Etapas do processo</h2>
+            <p>Acompanhe o andamento até a etapa final de admissão.</p>
+          </div>
+          <span className="progress-caption">Etapa 4 de 4</span>
+        </div>
+        <ProcessSteps
+          variant="integration"
+          status={candidate?.status ?? null}
+          preview={preview}
+        />
       </section>
 
       <div className="layout">
         <section className="panel form-panel" aria-labelledby="docs-title">
           <div className="panel-header">
+            <p className="panel-kicker">Documentação</p>
             <h2 id="docs-title">Documentos necessários</h2>
             <p>Separe estes documentos para a etapa de integração e admissão.</p>
           </div>
