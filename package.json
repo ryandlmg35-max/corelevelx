@@ -13,6 +13,7 @@
   "dependencies": {
     "@tanstack/react-router": "^1.170.16",
     "@tanstack/react-start": "^1.168.26",
+    "qrcode": "^1.5.4",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
@@ -20,6 +21,7 @@
     "@lovable.dev/vite-tanstack-config": "2.13.1",
     "@tailwindcss/vite": "^4.2.1",
     "@types/node": "^22.16.5",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.2.0",
