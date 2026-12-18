@@ -429,6 +429,68 @@ async function deleteUploadedFile(ctx: StoreContext, storagePath: string): Promi
 
 /* -------------------------------- Records --------------------------------- */
 
+type DataFailure = {
+  code: string;
+  raw: string;
+};
+
+function describeDataError(error: unknown): DataFailure {
+  const source = (error && typeof error === "object" ? error : {}) as {
+    code?: unknown;
+    status?: unknown;
+    message?: unknown;
+    details?: unknown;
+    hint?: unknown;
+  };
+  return {
+    code: String(source.code ?? "").trim(),
+    raw: `${source.code ?? ""} ${source.status ?? ""} ${source.message ?? ""} ${source.details ?? ""} ${source.hint ?? ""}`.toLowerCase(),
+  };
+}
+
+function isMissingTableFailure(failure: DataFailure, table: string): boolean {
+  return (
+    failure.code === "42P01" ||
+    failure.code === "PGRST205" ||
+    failure.raw.includes("could not find the table") ||
+    failure.raw.includes("schema cache") ||
+    failure.raw.includes(`relation "${table.toLowerCase()}" does not exist`) ||
+    (failure.raw.includes("does not exist") && failure.raw.includes(table.toLowerCase()))
+  );
+}
+
+function isDataPermissionFailure(failure: DataFailure): boolean {
+  return (
+    failure.code === "42501" ||
+    failure.code === "PGRST301" ||
+    failure.code === "PGRST302" ||
+    failure.code === "PGRST303" ||
+    failure.raw.includes("row-level security") ||
+    failure.raw.includes("permission denied") ||
+    failure.raw.includes("invalid api key") ||
+    failure.raw.includes("invalid jwt") ||
+    failure.raw.includes("unauthorized") ||
+    failure.raw.includes("not authorized") ||
+    failure.raw.includes("forbidden")
+  );
+}
+
+function dataErrorMessage(
+  error: unknown,
+  table: string,
+  action: string,
+  fallback: string,
+): string {
+  const failure = describeDataError(error);
+  if (isMissingTableFailure(failure, table)) {
+    return `Não foi possível ${action}: a tabela "${table}" ainda não existe no Supabase. Aplique o arquivo supabase/migrations/001_recruitment.sql no SQL Editor do Supabase e tente novamente.`;
+  }
+  if (isDataPermissionFailure(failure)) {
+    return `Não foi possível ${action}: o servidor não tem permissão para acessar a tabela "${table}" no Supabase. Confira a chave SUPABASE_SERVICE_ROLE_KEY (ou SUPABASE_SECRET_KEY) configurada no ambiente e tente novamente.`;
+  }
+  return fallback;
+}
+
 async function readRecord(ctx: StoreContext, token: string): Promise<ApplicationRecord | null> {
   if (!TOKEN_PATTERN.test(token)) return null;
   if (ctx.mode === "local") return readLocalRecord(token);
@@ -440,7 +502,14 @@ async function readRecord(ctx: StoreContext, token: string): Promise<Application
     .maybeSingle();
   if (error) {
     console.error("[recruitment-store] consulta ao Supabase falhou:", error);
-    throw new StoreError("Não foi possível consultar a candidatura. Tente novamente.");
+    throw new StoreError(
+      dataErrorMessage(
+        error,
+        ctx.settings.table,
+        "consultar a candidatura",
+        "Não foi possível consultar a candidatura. Tente novamente.",
+      ),
+    );
   }
   return data ? rowToRecord(data as ApplicationRow) : null;
 }
@@ -473,7 +542,15 @@ async function insertRecord(ctx: StoreContext, record: ApplicationRecord): Promi
     if (!isUniqueViolation(error)) {
       console.error("[recruitment-store] inserção no Supabase falhou:", error);
     }
-    throw error;
+    if (isUniqueViolation(error)) throw error;
+    throw new StoreError(
+      dataErrorMessage(
+        error,
+        ctx.settings.table,
+        "registrar a candidatura",
+        "Não foi possível registrar a candidatura. Tente novamente.",
+      ),
+    );
   }
 }
 
@@ -492,7 +569,14 @@ async function writeRecord(ctx: StoreContext, record: ApplicationRecord): Promis
     .eq("token", record.token);
   if (error) {
     console.error("[recruitment-store] atualização no Supabase falhou:", error);
-    throw new StoreError("Não foi possível salvar a atualização da candidatura. Tente novamente.");
+    throw new StoreError(
+      dataErrorMessage(
+        error,
+        ctx.settings.table,
+        "salvar a atualização da candidatura",
+        "Não foi possível salvar a atualização da candidatura. Tente novamente.",
+      ),
+    );
   }
 }
 
@@ -564,7 +648,14 @@ export async function listApplications(): Promise<ApplicationRecord[]> {
     .order("created_at", { ascending: false });
   if (error) {
     console.error("[recruitment-store] listagem no Supabase falhou:", error);
-    throw new StoreError("Não foi possível carregar as candidaturas. Tente novamente.");
+    throw new StoreError(
+      dataErrorMessage(
+        error,
+        ctx.settings.table,
+        "carregar as candidaturas",
+        "Não foi possível carregar as candidaturas. Tente novamente.",
+      ),
+    );
   }
   return ((data ?? []) as ApplicationRow[]).map(rowToRecord);
 }
