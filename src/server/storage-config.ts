@@ -1,4 +1,4 @@
-import { getEnv } from "./env";
+import { getEnv, isProductionRuntime } from "./env";
 
 export type StorageMode = "supabase" | "local" | "unconfigured";
 
@@ -33,9 +33,11 @@ export function readStorageSettings(): StorageSettings {
 }
 
 export function localFallbackAllowed(): boolean {
-  // O portal grava sempre no Supabase. O modo local em .data/ só é ativado
-  // explicitamente com ALLOW_LOCAL_STORAGE=true (desenvolvimento offline).
-  return getEnv("ALLOW_LOCAL_STORAGE") === "true";
+  // Em desenvolvimento (fora de produção) o modo local em .data/ é usado
+  // automaticamente quando o Supabase não está configurado. Em produção o
+  // fallback local fica bloqueado, a menos que ALLOW_LOCAL_STORAGE=true seja
+  // definido explicitamente (não recomendado).
+  return !isProductionRuntime() || getEnv("ALLOW_LOCAL_STORAGE") === "true";
 }
 
 export function getStorageMode(): StorageModeInfo {
@@ -53,7 +55,7 @@ export function getStorageMode(): StorageModeInfo {
   const reason =
     settings.url || settings.key
       ? "Configuração do Supabase incompleta. Defina SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY (ou SUPABASE_SECRET_KEY)."
-      : "Armazenamento online não configurado. Defina SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY (ou SUPABASE_SECRET_KEY) para receber candidaturas neste ambiente. O armazenamento local em .data/ só é ativado com ALLOW_LOCAL_STORAGE=true.";
+      : "Armazenamento online não configurado. Defina SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY (ou SUPABASE_SECRET_KEY) para receber candidaturas neste ambiente.";
   return { mode: "unconfigured", localAllowed: false, reason };
 }
 

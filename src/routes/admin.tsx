@@ -504,9 +504,8 @@ function AdminPage() {
                 <code>supabase/migrations/001_recruitment.sql</code> no Supabase.
               </li>
               <li>
-                <strong>Modo local (opcional):</strong> o portal grava no Supabase. A pasta{" "}
-                <code>.data/</code> só é usada se <code>ALLOW_LOCAL_STORAGE=true</code> for definido
-                explicitamente (não recomendado).
+                <strong>Desenvolvimento local:</strong> sem Supabase, o modo local grava na pasta{" "}
+                <code>.data/</code> apenas fora de produção.
               </li>
             </ul>
           </section>

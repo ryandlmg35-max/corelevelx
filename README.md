@@ -35,7 +35,7 @@ SUPABASE_SERVICE_ROLE_KEY=
 
 - Sem `ADMIN_PASSWORD`, o login do painel fica indisponível (o painel exibe instruções de configuração).
 - A sessão do admin usa cookie `HttpOnly` `SameSite=Lax` assinado com HMAC SHA-256, com validade de 8 horas. O login é limitado a 8 tentativas incorretas por 10 minutos.
-- O armazenamento é sempre o Supabase. Sem `SUPABASE_URL` + chave de serviço, as APIs retornam erro claro de configuração e **nada é salvo localmente**. Para desenvolvimento offline, `ALLOW_LOCAL_STORAGE=true` ativa explicitamente o modo local em `.data/` (não recomendado).
+- Com Supabase configurado (`SUPABASE_URL` + chave de serviço), as candidaturas e arquivos são salvos no Supabase. Sem essas variáveis, o modo de desenvolvimento grava localmente em `.data/` (ignorado pelo Git). Em produção (`NODE_ENV=production`) o fallback local é bloqueado e as APIs retornam erro claro de configuração, a menos que `ALLOW_LOCAL_STORAGE=true` seja definido explicitamente (não recomendado).
 - Opcionais: `SUPABASE_RECRUITMENT_TABLE` (padrão `recruitment_applications`) e `SUPABASE_RECRUITMENT_BUCKET` (padrão `recruitment-files`).
 
 ### Supabase
@@ -75,7 +75,12 @@ $env:ADMIN_PASSWORD="senha-de-teste"
 npm run dev
 ```
 
-Para testar o painel admin localmente sem gravar em lugar nenhum, basta `$env:ADMIN_PASSWORD="senha-de-teste"` (as APIs de candidatura responderão com aviso de armazenamento não configurado até `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` serem definidos). O modo local em `.data/` só é usado se `ALLOW_LOCAL_STORAGE=true` for definido explicitamente.
+Para testar o painel admin localmente sem configurar o Supabase, basta definir a senha do painel (as candidaturas e arquivos de teste ficam na pasta `.data/`, visível somente no admin desta máquina):
+
+```powershell
+$env:ADMIN_PASSWORD="senha-de-teste"
+npm run dev
+```
 
 Build de produção:
 
