@@ -84,5 +84,3 @@ function IntegrationPage() {
     </>
   );
 }
-
-export default IntegrationPage;
