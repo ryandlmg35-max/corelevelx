@@ -41,6 +41,7 @@ SUPABASE_SERVICE_ROLE_KEY=
 
 1. Crie um projeto no Supabase (ou use o existente).
 2. No SQL Editor, aplique `supabase/migrations/001_recruitment.sql`. Ele cria a tabela `recruitment_applications` (`token`, `protocol`, `status`, `created_at`, `updated_at`, `data jsonb`) com RLS habilitado e sem policies públicas, além do bucket privado `recruitment-files`.
+   - Se o bucket ainda não existir no momento do primeiro upload, o servidor tenta criá-lo automaticamente como privado (10 MB por arquivo) usando a chave de serviço e repete o envio. Se não conseguir (por exemplo, chave sem permissão), a API retorna uma mensagem específica indicando bucket ausente ou permissão da chave.
 3. Configure `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` (ou `SUPABASE_SECRET_KEY`) no ambiente do projeto. Essas chaves são usadas apenas no servidor; currículos e documentos são baixados pelo admin por rota autenticada (`/api/admin/files`), nunca por URL pública.
 
 Status possíveis de uma candidatura:

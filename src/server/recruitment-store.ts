@@ -222,6 +222,147 @@ type UploadInput = {
   requirementId?: string;
 };
 
+const BUCKET_FILE_SIZE_LIMIT = 10 * 1024 * 1024;
+
+type StorageFailure = {
+  status: number | undefined;
+  statusCode: string;
+  code: string;
+  raw: string;
+};
+
+function describeStorageError(error: unknown): StorageFailure {
+  const source = (error && typeof error === "object" ? error : {}) as {
+    status?: unknown;
+    statusCode?: unknown;
+    code?: unknown;
+    message?: unknown;
+    error?: unknown;
+  };
+  const status =
+    typeof source.status === "number"
+      ? source.status
+      : Number.isFinite(Number(source.status))
+        ? Number(source.status)
+        : undefined;
+  const statusCode = String(source.statusCode ?? "").trim();
+  const code = String(source.code ?? "").trim();
+  const message = typeof source.message === "string" ? source.message : "";
+  const extra = typeof source.error === "string" ? source.error : "";
+  return {
+    status: status === 0 ? undefined : status,
+    statusCode,
+    code,
+    raw: `${statusCode} ${status ?? ""} ${code} ${message} ${extra}`.toLowerCase(),
+  };
+}
+
+function isBucketMissing(failure: StorageFailure): boolean {
+  return (
+    failure.raw.includes("bucket not found") ||
+    failure.raw.includes("nosuchbucket") ||
+    failure.raw.includes("bucket does not exist") ||
+    (failure.status === 404 && failure.raw.includes("bucket"))
+  );
+}
+
+function isAlreadyExists(failure: StorageFailure): boolean {
+  return (
+    failure.status === 409 ||
+    failure.raw.includes("already exists") ||
+    failure.raw.includes("resourcealreadyexists") ||
+    failure.raw.includes("duplicate")
+  );
+}
+
+function isPermissionFailure(failure: StorageFailure): boolean {
+  return (
+    failure.status === 401 ||
+    failure.status === 403 ||
+    failure.raw.includes("row-level security") ||
+    failure.raw.includes("invalid api key") ||
+    failure.raw.includes("invalid jwt") ||
+    failure.raw.includes("unauthorized") ||
+    failure.raw.includes("access denied") ||
+    failure.raw.includes("not authorized") ||
+    failure.raw.includes("permission")
+  );
+}
+
+function isPayloadTooLarge(failure: StorageFailure): boolean {
+  return (
+    failure.status === 413 ||
+    failure.raw.includes("payload too large") ||
+    failure.raw.includes("maximum allowed size") ||
+    failure.raw.includes("exceeded the maximum")
+  );
+}
+
+function storageErrorMessage(failure: StorageFailure | null): string {
+  if (!failure) {
+    return "Não foi possível salvar o arquivo enviado. Tente novamente.";
+  }
+  if (isBucketMissing(failure)) {
+    return "Não foi possível salvar o arquivo enviado: o bucket privado de arquivos ainda não existe no Supabase e não pôde ser criado automaticamente. Aplique a migration do projeto ou crie o bucket privado no painel do Supabase.";
+  }
+  if (isPermissionFailure(failure)) {
+    return "Não foi possível salvar o arquivo enviado: o servidor não tem permissão para gravar no bucket privado. Confira SUPABASE_SERVICE_ROLE_KEY (ou SUPABASE_SECRET_KEY) e as permissões do bucket no Supabase.";
+  }
+  if (isPayloadTooLarge(failure)) {
+    return "O arquivo enviado excede o tamanho máximo permitido pelo armazenamento.";
+  }
+  return "Não foi possível salvar o arquivo enviado. Tente novamente.";
+}
+
+async function createPrivateBucket(ctx: SupabaseContext): Promise<boolean> {
+  try {
+    const { error } = await ctx.supabase.storage.createBucket(ctx.settings.bucket, {
+      public: false,
+      fileSizeLimit: BUCKET_FILE_SIZE_LIMIT,
+    });
+    if (!error) {
+      console.warn(
+        `[recruitment-store] bucket privado "${ctx.settings.bucket}" ausente; criado automaticamente.`,
+      );
+      return true;
+    }
+    if (isAlreadyExists(describeStorageError(error))) return true;
+    console.error("[recruitment-store] criação automática do bucket falhou:", error);
+    return false;
+  } catch (cause) {
+    console.error("[recruitment-store] exceção ao criar o bucket:", cause);
+    return false;
+  }
+}
+
+async function uploadToSupabase(
+  ctx: SupabaseContext,
+  storagePath: string,
+  bytes: Uint8Array,
+  mimeType: string,
+): Promise<StorageFailure | null> {
+  const attempt = async () => {
+    const { error } = await ctx.supabase.storage
+      .from(ctx.settings.bucket)
+      .upload(storagePath, bytes, { contentType: mimeType, upsert: false });
+    return error;
+  };
+
+  let error = await attempt();
+  if (!error) return null;
+
+  let failure = describeStorageError(error);
+  if (isBucketMissing(failure)) {
+    const bucketReady = await createPrivateBucket(ctx);
+    if (bucketReady) {
+      error = await attempt();
+      if (!error) return null;
+      failure = describeStorageError(error);
+    }
+  }
+  return failure;
+}
+
 async function uploadFileToStore(
   ctx: StoreContext,
   token: string,
@@ -247,14 +388,10 @@ async function uploadFileToStore(
       throw new StoreError("Não foi possível salvar o arquivo enviado. Tente novamente.");
     }
   } else {
-    const { error } = await ctx.supabase.storage
-      .from(ctx.settings.bucket)
-      .upload(storagePath, bytes, { contentType: mimeType, upsert: false });
-    if (error) {
-      console.error("[recruitment-store] upload para o Supabase falhou:", error);
-      throw new StoreError(
-        "Não foi possível salvar o arquivo enviado. Confira o bucket privado de arquivos e tente novamente.",
-      );
+    const failure = await uploadToSupabase(ctx, storagePath, bytes, mimeType);
+    if (failure) {
+      console.error("[recruitment-store] upload para o Supabase falhou:", failure);
+      throw new StoreError(storageErrorMessage(failure));
     }
   }
 
