@@ -187,9 +187,10 @@ function AdminPage() {
     [],
   );
 
-  const loadApplications = useCallback(async () => {
+  const loadApplications = useCallback(async (options?: { silent?: boolean }) => {
+    const silent = options?.silent === true;
     const id = ++listRequestRef.current;
-    setListLoading(true);
+    if (!silent) setListLoading(true);
     setListError("");
     try {
       const response = await fetch("/api/admin/applications", {
@@ -225,7 +226,7 @@ function AdminPage() {
           : "Não foi possível carregar as candidaturas agora. Tente novamente.",
       );
     } finally {
-      if (id === listRequestRef.current) setListLoading(false);
+      if (id === listRequestRef.current && !silent) setListLoading(false);
     }
   }, [handleAuthLost]);
 
@@ -266,6 +267,25 @@ function AdminPage() {
       listRequestRef.current += 1;
     };
   }, [loadSession]);
+
+  useEffect(() => {
+    if (!session?.authenticated) return;
+    const refresh = () => {
+      if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
+      void loadApplications({ silent: true });
+    };
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") refresh();
+    };
+    const interval = window.setInterval(refresh, 12000);
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, [session?.authenticated, loadApplications]);
 
   const handleCloseDrawer = useCallback(() => {
     setSelectedToken(null);
@@ -627,7 +647,7 @@ function AdminPage() {
                 role="status"
               >
                 {session.storage === "local"
-                  ? "Modo de desenvolvimento: as candidaturas e os arquivos estão sendo salvos localmente na pasta .data/. Para persistir online, configure SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY."
+                  ? "Modo local: este painel mostra apenas as candidaturas salvas nesta máquina, na pasta .data/ (veja o selo “Armazenamento local” no topo). Candidaturas feitas no site publicado ficam no armazenamento do ambiente publicado e não aparecem aqui. A lista é atualizada automaticamente."
                   : session.storageReason ||
                     "O armazenamento online não está configurado. Defina SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY para receber candidaturas neste ambiente."}
               </p>
