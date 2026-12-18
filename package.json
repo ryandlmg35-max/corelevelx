@@ -19,7 +19,7 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "@lovable.dev/vite-tanstack-config": "2.13.1",
+    "@lovable.dev/vite-tanstack-config": "2.28.0",
     "@tailwindcss/vite": "^4.2.1",
     "@types/node": "^22.16.5",
     "@types/qrcode": "^1.5.6",
