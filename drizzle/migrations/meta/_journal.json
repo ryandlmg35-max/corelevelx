@@ -1,5 +1,13 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797612357098,
+      "tag": "0000_create_recruitment_applications",
+      "breakpoints": true
+    }
+  ]
 }

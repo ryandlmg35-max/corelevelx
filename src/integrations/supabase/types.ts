@@ -100,6 +100,34 @@ export type Database = {
         }
         Relationships: []
       }
+      recruitment_applications: {
+        Row: {
+          created_at: string
+          data: NonNullable<Json>
+          protocol: string
+          status: string
+          token: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          data?: NonNullable<Json>
+          protocol: string
+          status: string
+          token: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          data?: NonNullable<Json>
+          protocol?: string
+          status?: string
+          token?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
